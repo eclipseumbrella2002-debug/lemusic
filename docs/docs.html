@@ -1,0 +1,970 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>LE MUSIC — مستندات و راهنمای کامل</title>
+<meta name="description" content="LE MUSIC documentation — the complete guide to every feature: playback, synced lyrics, translation, My Words, games, Music Map, playlists, Be Song, the Telegram bot and more.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#070708;
+  --bg2:#0c0c0e;
+  --panel:rgba(255,255,255,.032);
+  --panel2:rgba(255,255,255,.055);
+  --line:rgba(255,255,255,.08);
+  --line-soft:rgba(255,255,255,.048);
+  --ink:#f5f3ec;
+  --muted:rgba(245,243,236,.60);
+  --faint:rgba(245,243,236,.36);
+  --yellow:#FFD21F;
+  --yellow-deep:#e9c118;
+  --yellow-dim:rgba(255,210,31,.08);
+  --violet:#7a5cff;
+  --teal:#1fd6c1;
+  --radius:20px;
+  --font-fa:'Vazirmatn',system-ui,sans-serif;
+  --font-en:'Space Grotesk',system-ui,sans-serif;
+}
+*{
+  margin:0;padding:0;box-sizing:border-box;
+  -webkit-tap-highlight-color:transparent;
+  scrollbar-width:none;
+  -ms-overflow-style:none;
+}
+html{
+  scroll-behavior:smooth;
+  -webkit-tap-highlight-color:transparent;
+  scrollbar-width:none;
+}
+::-webkit-scrollbar{width:0;height:0;display:none}
+html[lang="fa"] body{font-family:var(--font-fa)}
+html[lang="en"] body{font-family:var(--font-en)}
+body{
+  background:var(--bg);
+  color:var(--ink);
+  line-height:1.75;
+  overflow-x:hidden;
+  scrollbar-width:none;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+::selection{background:var(--yellow);color:#070708}
+a{color:inherit;text-decoration:none}
+a,button,summary,[role="button"]{touch-action:manipulation}
+:focus{outline:none}
+:focus-visible{outline:2px solid var(--yellow);outline-offset:3px}
+img,svg{display:block}
+
+/* ---------- atmosphere: aurora + grain ---------- */
+.aurora{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.aurora i{position:absolute;border-radius:50%;filter:blur(110px);opacity:.34;will-change:transform}
+.aurora .a1{width:58vw;height:58vw;min-width:340px;min-height:340px;background:radial-gradient(circle at 35% 35%,rgba(255,210,31,.20),transparent 65%);top:-18vw;inset-inline-start:-14vw;animation:drift1 26s ease-in-out infinite alternate}
+.aurora .a2{width:52vw;height:52vw;min-width:300px;min-height:300px;background:radial-gradient(circle at 60% 40%,rgba(122,92,255,.18),transparent 65%);top:32vh;inset-inline-end:-18vw;animation:drift2 32s ease-in-out infinite alternate}
+.aurora .a3{width:44vw;height:44vw;min-width:260px;min-height:260px;background:radial-gradient(circle at 50% 50%,rgba(31,214,193,.09),transparent 65%);bottom:-16vw;inset-inline-start:16vw;animation:drift1 38s ease-in-out infinite alternate-reverse}
+@keyframes drift1{from{transform:translate(0,0) scale(1)}to{transform:translate(4vw,3vh) scale(1.12)}}
+@keyframes drift2{from{transform:translate(0,0) scale(1.05)}to{transform:translate(-3vw,-4vh) scale(.94)}}
+.grain{position:fixed;inset:-50%;z-index:60;pointer-events:none;opacity:.032;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  animation:grain 9s steps(6) infinite}
+@keyframes grain{0%,100%{transform:translate(0,0)}20%{transform:translate(-2%,2%)}40%{transform:translate(2%,-1%)}60%{transform:translate(-1%,-2%)}80%{transform:translate(1%,2%)}}
+
+.wrap{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:0 22px}
+
+/* ---------- header ---------- */
+header{position:relative;z-index:5}
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:20px 0 6px}
+.brand{display:flex;align-items:baseline;gap:10px}
+.brand .le{font-family:var(--font-en);font-weight:700;font-size:27px;letter-spacing:-.03em;color:var(--yellow);line-height:1}
+.brand .le-name{font-weight:800;font-size:14px;letter-spacing:.18em}
+html[lang="fa"] .brand .le-name{letter-spacing:0;font-size:16px}
+.lang-toggle{display:flex;align-items:center;gap:2px;border:1px solid var(--line);border-radius:999px;padding:3px;background:rgba(255,255,255,.03);backdrop-filter:blur(10px)}
+.lang-toggle button{appearance:none;border:0;background:transparent;color:var(--muted);font:inherit;font-size:13px;font-weight:700;padding:5px 14px;border-radius:999px;cursor:pointer;transition:background .25s,color .25s,transform .15s}
+.lang-toggle button:active{background:rgba(255,210,31,.16);color:var(--ink);transform:scale(.96)}
+.lang-toggle button.on{background:var(--yellow);color:#070708}
+.lang-toggle button.on:active{background:var(--yellow-deep)}
+.topnav{display:flex;gap:26px;padding:10px 0 0;font-size:14px;color:var(--muted);align-items:center}
+.topnav a{position:relative;padding:2px 0;transition:color .25s}
+.topnav a:hover{color:var(--ink)}
+.topnav a:active{color:var(--yellow)}
+.topnav a::after{content:"";position:absolute;bottom:-2px;inset-inline-start:0;width:0;height:1px;background:var(--yellow);transition:width .3s}
+.topnav a:hover::after{width:100%}
+.topnav a.here{color:var(--yellow)}
+.topnav a.here::after{width:100%}
+@media(max-width:640px){.topnav{display:none}}
+
+/* ---------- buttons / panels (shared) ---------- */
+.btn{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:16px;padding:14px 28px;border-radius:999px;transition:transform .2s,box-shadow .25s,background .2s,border-color .25s}
+.btn svg{width:19px;height:19px;flex:none}
+.btn:active{transform:scale(.98)}
+.btn-main{background:var(--yellow);color:#070708;box-shadow:0 10px 26px -12px rgba(255,210,31,.38)}
+.btn-main:hover{transform:translateY(-1px);box-shadow:0 14px 30px -12px rgba(255,210,31,.46)}
+.btn-main:active{background:var(--yellow-deep);box-shadow:0 6px 16px -10px rgba(255,210,31,.4);transform:scale(.98)}
+.btn-ghost{border:1px solid var(--line);color:var(--ink);background:rgba(255,255,255,.02);backdrop-filter:blur(8px)}
+.btn-ghost:hover{border-color:rgba(255,210,31,.4);transform:translateY(-1px)}
+.btn-ghost:active{background:rgba(255,210,31,.08);border-color:rgba(255,210,31,.45);transform:scale(.98)}
+.btn-sm{padding:9px 20px;font-size:13.5px}
+.panel{background:var(--panel);border:1px solid var(--line-soft);border-radius:var(--radius);backdrop-filter:blur(14px)}
+
+/* ---------- section scaffolding (shared) ---------- */
+.sec-head{display:flex;align-items:flex-start;gap:18px;margin-bottom:14px}
+.sec-num{font-family:var(--font-en);font-weight:600;font-size:12.5px;color:var(--yellow);background:transparent;border:1px solid rgba(255,210,31,.32);border-radius:999px;padding:4px 12px;line-height:1.5;flex:none;margin-top:9px}
+.sec-kicker{font-size:13px;font-weight:700;color:var(--yellow);letter-spacing:.04em;margin-bottom:8px}
+html[lang="en"] .sec-kicker{letter-spacing:.24em;text-transform:uppercase;font-size:11.5px}
+h2{font-size:clamp(26px,4vw,38px);font-weight:900;line-height:1.3;max-width:18em}
+html[lang="en"] h2{line-height:1.12;letter-spacing:-.025em}
+.sec-lead{color:var(--muted);font-size:clamp(15.5px,2vw,17.5px);max-width:44em;margin-top:12px}
+.eyebrow{display:inline-flex;align-items:center;gap:12px;font-size:12.5px;font-weight:700;color:var(--muted);letter-spacing:.03em;margin-bottom:28px}
+.eyebrow::before{content:"";width:26px;height:1px;background:var(--yellow);flex:none}
+html[lang="en"] .eyebrow{letter-spacing:.24em;text-transform:uppercase;font-size:11.5px}
+h1{font-size:clamp(36px,6vw,58px);font-weight:900;line-height:1.2;letter-spacing:-.01em}
+html[lang="en"] h1{line-height:1.04;letter-spacing:-.035em}
+h1 .hl{color:var(--yellow)}
+
+/* ---------- docs hero ---------- */
+.docs-hero{position:relative;padding:56px 0 10px;overflow:visible}
+.docs-hero .sub{margin-top:18px;font-size:clamp(16px,2.3vw,19px);color:var(--muted);max-width:40em}
+.docs-hero .cta-row{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:28px}
+.docs-meta{margin-top:20px;font-size:13.5px;color:var(--faint);display:flex;flex-wrap:wrap;gap:8px 18px}
+.docs-meta span{display:inline-flex;align-items:center;gap:7px}
+.docs-meta span::before{content:"";width:3px;height:3px;border-radius:50%;background:var(--yellow);opacity:.45}
+
+/* ---------- docs layout + TOC ---------- */
+.docs-layout{display:grid;grid-template-columns:252px minmax(0,1fr);gap:48px;margin-top:44px;align-items:start}
+.toc-toggle{display:none}
+.toc{position:sticky;top:22px;max-height:calc(100vh - 44px);overflow-y:auto;padding:22px 20px}
+.toc .toc-title{font-size:12px;font-weight:800;color:var(--faint);letter-spacing:.06em;margin-bottom:14px}
+html[lang="en"] .toc .toc-title{letter-spacing:.22em;text-transform:uppercase;font-size:11px}
+.toc ol{list-style:none;counter-reset:toc}
+.toc li{counter-increment:toc}
+.toc a{display:flex;gap:10px;align-items:baseline;padding:7px 10px;margin:0 -10px;border-radius:10px;font-size:13.5px;font-weight:500;color:var(--muted);transition:color .2s,background .2s}
+.toc a::before{content:counter(toc,decimal-leading-zero);font-family:var(--font-en);font-size:10.5px;font-weight:600;color:var(--faint);flex:none;transition:color .2s}
+.toc a:hover{color:var(--ink);background:rgba(255,255,255,.03)}
+.toc a:active{color:var(--yellow)}
+.toc a.active{color:var(--yellow);background:var(--yellow-dim)}
+.toc a.active::before{color:var(--yellow)}
+@media(max-width:960px){
+  .docs-layout{grid-template-columns:1fr;gap:0;margin-top:30px}
+  .toc-toggle{display:inline-flex;align-items:center;gap:10px;width:100%;appearance:none;border:1px solid var(--line);background:rgba(255,255,255,.03);backdrop-filter:blur(10px);color:var(--ink);font:inherit;font-weight:800;font-size:15px;padding:13px 18px;border-radius:14px;cursor:pointer;margin-bottom:18px}
+  .toc-toggle svg{width:18px;height:18px;stroke:var(--yellow);fill:none;stroke-width:2;stroke-linecap:round}
+  .toc-toggle .chev{margin-inline-start:auto;transition:transform .3s}
+  .toc-toggle.open .chev{transform:rotate(180deg)}
+  .toc-toggle:active{background:rgba(255,210,31,.08)}
+  .toc{display:none;position:static;max-height:none;margin-bottom:26px}
+  .toc.open{display:block}
+}
+
+/* ---------- docs body typography ---------- */
+.doc-sec{padding:44px 0 6px;scroll-margin-top:18px}
+.doc-sec:first-child{padding-top:6px}
+.doc-body{max-width:46em}
+.doc-body p{color:var(--muted);font-size:15.5px;margin-top:12px}
+.doc-body p b,.doc-body li b{color:var(--ink);font-weight:700}
+.doc-body h3{font-size:18.5px;font-weight:800;margin-top:30px;color:var(--ink)}
+.doc-body h3:first-of-type{margin-top:22px}
+.doc-body ul{list-style:none;margin-top:12px}
+.doc-body li{color:var(--muted);font-size:15.5px;padding:6px 0 6px 0;padding-inline-start:24px;position:relative}
+.doc-body li::before{content:"";position:absolute;inset-inline-start:2px;top:1.05em;width:6px;height:6px;border-radius:2px;background:var(--yellow);opacity:.55;transform:rotate(45deg)}
+.doc-body li + li{border-top:1px solid rgba(255,255,255,.03)}
+.tip{margin-top:20px;background:var(--yellow-dim);border:1px solid rgba(255,210,31,.22);border-radius:16px;padding:16px 20px;font-size:14.5px;color:var(--ink)}
+.tip b{color:var(--yellow)}
+.tip p{color:var(--ink);opacity:.85;margin-top:2px;font-size:14.5px}
+.doc-body .path{display:inline-block;font-weight:700;color:var(--yellow);background:rgba(255,210,31,.07);border:1px solid rgba(255,210,31,.18);border-radius:8px;padding:0 8px;font-size:.92em;line-height:1.7}
+.kv{margin-top:14px;border:1px solid var(--line-soft);border-radius:16px;overflow:hidden}
+.kv .row{display:grid;grid-template-columns:200px 1fr;gap:6px 20px;padding:13px 20px;background:rgba(255,255,255,.014)}
+.kv .row + .row{border-top:1px solid var(--line-soft)}
+.kv .k{font-weight:800;font-size:14.5px;color:var(--ink)}
+.kv .v{color:var(--muted);font-size:14.5px}
+@media(max-width:640px){.kv .row{grid-template-columns:1fr;gap:0}}
+
+/* ---------- faq (shared) ---------- */
+.faq{margin-top:26px}
+.faq details{border-bottom:1px solid var(--line-soft)}
+.faq details:first-child{border-top:1px solid var(--line-soft)}
+.faq summary{cursor:pointer;list-style:none;padding:19px 8px;font-weight:800;font-size:clamp(15.5px,2.2vw,17.5px);display:flex;justify-content:space-between;align-items:center;gap:14px;border-radius:8px;transition:background .2s}
+.faq summary:active{background:rgba(255,255,255,.03)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary .pm{font-family:var(--font-en);color:var(--yellow);font-size:22px;font-weight:400;transition:transform .3s;flex:none}
+.faq details[open ] summary .pm{transform:rotate(45deg)}
+.faq .a{padding:0 6px 20px;color:var(--muted);font-size:15px;max-width:46em}
+
+/* ---------- final cta + footer (shared) ---------- */
+.final{margin-top:70px;text-align:center;padding:56px 24px;border-radius:28px;position:relative;overflow:hidden}
+.final::before{content:"";position:absolute;inset:0;background:radial-gradient(600px 260px at 50% -20%,rgba(255,210,31,.10),transparent 65%)}
+.final .le-big{font-family:var(--font-en);font-weight:700;font-size:clamp(56px,10vw,96px);color:var(--yellow);line-height:.95;letter-spacing:-.04em;position:relative}
+.final h2{margin:10px auto 0;position:relative}
+.final p{color:var(--muted);margin:14px auto 0;max-width:36em;position:relative}
+.final .cta-row{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;position:relative;margin-top:26px}
+footer{margin-top:70px;border-top:1px solid var(--line-soft);padding:30px 0 110px;color:var(--faint);font-size:13.5px}
+.foot-in{display:flex;flex-wrap:wrap;gap:14px 30px;align-items:center;justify-content:space-between}
+.foot-links{display:flex;gap:22px;flex-wrap:wrap}
+.foot-links a{color:var(--muted);font-weight:700;transition:color .25s}
+.foot-links a:hover{color:var(--yellow)}
+.foot-links a:active{color:var(--yellow);opacity:.75}
+
+/* ---------- sticky mobile download bar (shared) ---------- */
+.sticky-bar{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:50;display:none;align-items:center;gap:12px;background:rgba(11,11,13,.88);border:1px solid var(--line);border-radius:18px;padding:10px 12px;backdrop-filter:blur(16px);box-shadow:0 18px 40px -14px rgba(0,0,0,.85)}
+.sticky-bar .sb-le{font-family:var(--font-en);font-weight:700;color:var(--yellow);font-size:22px;line-height:1}
+.sticky-bar .sb-t{flex:1;min-width:0}
+.sticky-bar .sb-t b{display:block;font-size:13.5px;line-height:1.4}
+.sticky-bar .sb-t span{font-size:11.5px;color:var(--muted)}
+.sticky-bar .btn{padding:11px 20px;font-size:14px}
+@media(max-width:720px){.sticky-bar{display:flex}}
+
+/* ---------- reveal ---------- */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.2,.6,.2,1),transform .8s cubic-bezier(.2,.6,.2,1)}
+.rv.in{opacity:1;transform:none}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<div class="aurora" aria-hidden="true"><i class="a1"></i><i class="a2"></i><i class="a3"></i></div>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="wrap">
+  <div class="topbar">
+    <a class="brand" href="index.html" aria-label="LE MUSIC">
+      <span class="le">LE</span>
+      <span class="le-name">MUSIC</span>
+    </a>
+    <div class="lang-toggle" role="group" aria-label="Language">
+      <button type="button" id="btn-fa" class="on">فارسی</button>
+      <button type="button" id="btn-en">EN</button>
+    </div>
+  </div>
+  <nav class="topnav">
+    <a href="index.html" data-fa="خانه" data-en="Home">خانه</a>
+    <a href="docs.html" class="here" data-fa="مستندات" data-en="Docs">مستندات</a>
+    <a href="index.html#features" data-fa="امکانات" data-en="Features">امکانات</a>
+    <a href="index.html#install" data-fa="نصب" data-en="Install">نصب</a>
+    <a href="https://github.com/eclipseumbrella2002-debug/lemusic/releases/download/v1.15.0/LEMUSIC-1.15.0.apk" data-fa="دانلود اپ" data-en="Download the app">دانلود اپ</a>
+  </nav>
+</header>
+
+<main class="wrap">
+
+  <!-- ================= DOCS HERO ================= -->
+  <div class="docs-hero">
+    <span class="eyebrow" data-fa="مستندات رسمی · نسخه‌ی ۱.۱۵.۰" data-en="Official documentation · v1.15.0">مستندات رسمی · نسخه‌ی ۱.۱۵.۰</span>
+    <h1><span data-fa="راهنمای کامل" data-en="The complete">راهنمای کامل</span> <span class="hl">LE MUSIC</span></h1>
+    <p class="sub" data-fa="از نصب و اولین پخش تا ریزه‌کاری‌های متن ترانه، یادگیری کلمات، بازی‌ها و تنظیمات — این‌جا همه‌ی قابلیت‌های اپ، از اول تا آخر، ساده و کامل توضیح داده شده است. اگر تازه شروع کرده‌ای از بخش اول بخوان؛ اگر دنبال چیز خاصی هستی، از فهرست مستقیم برو سر همان بخش." data-en="From installing the app and pressing play for the first time to the fine details of lyrics, word learning, games and settings — every feature is explained here, start to finish, in plain language. New here? Read from section one. Looking for something specific? Jump straight to it from the contents.">از نصب و اولین پخش تا ریزه‌کاری‌های متن ترانه، یادگیری کلمات، بازی‌ها و تنظیمات — این‌جا همه‌ی قابلیت‌های اپ، از اول تا آخر، ساده و کامل توضیح داده شده است. اگر تازه شروع کرده‌ای از بخش اول بخوان؛ اگر دنبال چیز خاصی هستی، از فهرست مستقیم برو سر همان بخش.</p>
+    <div class="cta-row">
+      <a class="btn btn-main" href="https://github.com/eclipseumbrella2002-debug/lemusic/releases/download/v1.15.0/LEMUSIC-1.15.0.apk">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m6.5 10.5 5.5 5.5 5.5-5.5"/><path d="M4 20h16"/></svg>
+        <span data-fa="دانلود نسخه‌ی ۱.۱۵.۰" data-en="Download v1.15.0">دانلود نسخه‌ی ۱.۱۵.۰</span>
+      </a>
+      <a class="btn btn-ghost" href="index.html" data-fa="بازگشت به صفحه‌ی اصلی" data-en="Back to the home page">بازگشت به صفحه‌ی اصلی</a>
+    </div>
+    <div class="docs-meta">
+      <span data-fa="۲۰ بخش" data-en="20 sections">۲۰ بخش</span>
+      <span data-fa="اندروید ۸.۰ به بالا" data-en="Android 8.0 and up">اندروید ۸.۰ به بالا</span>
+      <span data-fa="بدون نیاز به حساب" data-en="No account needed">بدون نیاز به حساب</span>
+    </div>
+  </div>
+
+  <div class="docs-layout">
+    <div>
+      <button type="button" class="toc-toggle" id="tocToggle" aria-expanded="false">
+        <svg viewBox="0 0 24 24" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+        <span data-fa="فهرست مطالب" data-en="Contents">فهرست مطالب</span>
+        <svg class="chev" viewBox="0 0 24 24" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+      <aside class="toc panel" id="toc">
+        <div class="toc-title" data-fa="فهرست مطالب" data-en="Contents">فهرست مطالب</div>
+        <ol>
+          <li><a href="#start" data-fa="شروع کار" data-en="Getting started">شروع کار</a></li>
+          <li><a href="#tabs" data-fa="سه زبانه‌ی اصلی" data-en="The three tabs">سه زبانه‌ی اصلی</a></li>
+          <li><a href="#home" data-fa="خانه" data-en="Home">خانه</a></li>
+          <li><a href="#explore" data-fa="اکسپلور و جست‌وجو" data-en="Explore &amp; search">اکسپلور و جست‌وجو</a></li>
+          <li><a href="#library" data-fa="کتابخانه" data-en="Library">کتابخانه</a></li>
+          <li><a href="#playback" data-fa="پخش و «در حال پخش»" data-en="Playback &amp; Now Playing">پخش و «در حال پخش»</a></li>
+          <li><a href="#lyrics" data-fa="متن ترانه" data-en="Lyrics">متن ترانه</a></li>
+          <li><a href="#translation" data-fa="ترجمه و معنی" data-en="Translation &amp; meanings">ترجمه و معنی</a></li>
+          <li><a href="#words" data-fa="کلمات من" data-en="My Words">کلمات من</a></li>
+          <li><a href="#games" data-fa="بازی‌ها" data-en="Games">بازی‌ها</a></li>
+          <li><a href="#map" data-fa="نقشه‌ی موسیقی" data-en="Music Map">نقشه‌ی موسیقی</a></li>
+          <li><a href="#playlists" data-fa="پلی‌لیست‌ها" data-en="Playlists">پلی‌لیست‌ها</a></li>
+          <li><a href="#artists" data-fa="هنرمندها" data-en="Artists">هنرمندها</a></li>
+          <li><a href="#recap" data-fa="ری‌کپ و Music DNA" data-en="Recap &amp; Music DNA">ری‌کپ و Music DNA</a></li>
+          <li><a href="#appearance" data-fa="ظاهر و Be Song" data-en="Appearance &amp; Be Song">ظاهر و Be Song</a></li>
+          <li><a href="#sound" data-fa="صدا و اکولایزر" data-en="Sound &amp; equalizer">صدا و اکولایزر</a></li>
+          <li><a href="#bot" data-fa="بات تلگرام" data-en="The Telegram bot">بات تلگرام</a></li>
+          <li><a href="#editing" data-fa="ویرایش و تعمیر آهنگ‌ها" data-en="Editing &amp; fixing songs">ویرایش و تعمیر آهنگ‌ها</a></li>
+          <li><a href="#settings" data-fa="راهنمای تنظیمات" data-en="Settings reference">راهنمای تنظیمات</a></li>
+          <li><a href="#faq" data-fa="پرسش‌ها و رفع اشکال" data-en="FAQ &amp; troubleshooting">پرسش‌ها و رفع اشکال</a></li>
+        </ol>
+      </aside>
+    </div>
+
+    <div class="docs-main">
+
+      <!-- ================= 01 GETTING STARTED ================= -->
+      <section class="doc-sec" id="start">
+        <div class="sec-head rv">
+          <span class="sec-num">01</span>
+          <div>
+            <div class="sec-kicker" data-fa="شروع کار" data-en="Getting started">شروع کار</div>
+            <h2 data-fa="نصب کن، باز کن، پخش کن" data-en="Install it, open it, press play">نصب کن، باز کن، پخش کن</h2>
+            <p class="sec-lead" data-fa="LE MUSIC با بقیه‌ی پخش‌کننده‌ها یک فرق اساسی دارد: کتابخانه‌اش را از صفر نمی‌سازی. اپ آهنگ‌هایی را که همین حالا روی گوشی‌ات هست پیدا می‌کند و همان‌ها می‌شوند کتابخانه‌ات — بدون آپلود، بدون ساخت حساب، بدون ورود." data-en="LE MUSIC works differently from most players: you never build a library from scratch. The app finds the songs already stored on your phone and they become your library — no uploads, no account creation, no sign-in.">LE MUSIC با بقیه‌ی پخش‌کننده‌ها یک فرق اساسی دارد: کتابخانه‌اش را از صفر نمی‌سازی. اپ آهنگ‌هایی را که همین حالا روی گوشی‌ات هست پیدا می‌کند و همان‌ها می‌شوند کتابخانه‌ات — بدون آپلود، بدون ساخت حساب، بدون ورود.</p>
+          </div>
+        </div>
+        <div class="doc-body">
+          <h3 data-fa="نصب در سه قدم" data-en="Installing in three steps">نصب در سه قدم</h3>
+          <ul>
+            <li data-fa="<b>دانلود:</b> دکمه‌ی دانلود همین سایت، فایل نصب نسخه‌ی ۱.۱۵.۰ را مستقیم می‌گیرد (حدود ۴.۹ مگابایت، برای اندروید ۸.۰ و بالاتر)." data-en="<b>Download:</b> the download button on this site fetches the v1.15.0 install file directly (about 4.9 MB, for Android 8.0 and newer)."><b>دانلود:</b> دکمه‌ی دانلود همین سایت، فایل نصب نسخه‌ی ۱.۱۵.۰ را مستقیم می‌گیرد (حدود ۴.۹ مگابایت، برای اندروید ۸.۰ و بالاتر).</li>
+            <li data-fa="<b>اجازه‌ی نصب:</b> فایل را باز کن. اگر گوشی پرسید، اجازه‌ی «نصب از این منبع» را برای مرورگرت فعال کن — این پیام استاندارد اندروید برای نصب مستقیم فایل است." data-en="<b>Allow the install:</b> open the file. If your phone asks, enable “install from this source” for your browser — that is Android’s standard prompt for direct file installs."><b>اجازه‌ی نصب:</b> فایل را باز کن. اگر گوشی پرسید، اجازه‌ی «نصب از این منبع» را برای مرورگرت فعال کن — این پیام استاندارد اندروید برای نصب مستقیم فایل است.</li>
+            <li data-fa="<b>اولین اجرا:</b> اپ را باز کن و اجازه‌ی دسترسی به فایل‌های صوتی را بده. اسکن کتابخانه چند لحظه طول می‌کشد و بعد همه‌ی آهنگ‌هایت سر جایشان هستند." data-en="<b>First launch:</b> open the app and grant access to your audio files. The library scan takes a few moments, and then all of your songs are right there."><b>اولین اجرا:</b> اپ را باز کن و اجازه‌ی دسترسی به فایل‌های صوتی را بده. اسکن کتابخانه چند لحظه طول می‌کشد و بعد همه‌ی آهنگ‌هایت سر جایشان هستند.</li>
+          </ul>
+          <h3 data-fa="چه چیزی آفلاین کار می‌کند، چه چیزی اینترنت می‌خواهد؟" data-en="What works offline, and what needs internet?">چه چیزی آفلاین کار می‌کند، چه چیزی اینترنت می‌خواهد؟</h3>
+          <p data-fa="پخش آهنگ‌های خودت، پلی‌لیست‌ها، علاقه‌مندی‌ها، اکولایزر، آمار شنیدن و کلمات ذخیره‌شده‌ات همه روی خود گوشی کار می‌کنند و هیچ نیازی به اینترنت ندارند. اینترنت فقط برای آوردن چیزهای تازه از بیرون لازم است:" data-en="Playing your own songs, playlists, favourites, the equalizer, listening stats and your saved words all live on the device and need no connection at all. Internet is only used to fetch fresh things from outside:">پخش آهنگ‌های خودت، پلی‌لیست‌ها، علاقه‌مندی‌ها، اکولایزر، آمار شنیدن و کلمات ذخیره‌شده‌ات همه روی خود گوشی کار می‌کنند و هیچ نیازی به اینترنت ندارند. اینترنت فقط برای آوردن چیزهای تازه از بیرون لازم است:</p>
+          <ul>
+            <li data-fa="متن ترانه و ترجمه و معنی خط‌ها و آهنگ‌ها" data-en="Lyrics, translations, and line and song meanings">متن ترانه و ترجمه و معنی خط‌ها و آهنگ‌ها</li>
+            <li data-fa="عکس هنرمندها، چارت‌ها و آهنگ‌های تازه در اکسپلور" data-en="Artist photos, charts and new releases in Explore">عکس هنرمندها، چارت‌ها و آهنگ‌های تازه در اکسپلور</li>
+            <li data-fa="پیدا کردن خاستگاه هنرمندها برای نقشه‌ی موسیقی و ساخت پلی‌لیست هوشمند با هوش مصنوعی" data-en="Looking up artist origins for the Music Map, and building smart mood playlists with AI">پیدا کردن خاستگاه هنرمندها برای نقشه‌ی موسیقی و ساخت پلی‌لیست هوشمند با هوش مصنوعی</li>
+            <li data-fa="کتابخانه‌ی بات تلگرام، اگر وصلش کرده باشی" data-en="The Telegram bot library, if you have connected it">کتابخانه‌ی بات تلگرام، اگر وصلش کرده باشی</li>
+          </ul>
+          <div class="tip"><b data-fa="نکته:" data-en="Good to know:">نکته:</b><p data-fa="هیچ‌وقت مجبور نیستی حساب بسازی یا وارد شوی. تنها ورود اختیاری اپ، اتصال تلگرام برای کتابخانه‌ی بات است که در بخش ۱۷ توضیح داده شده." data-en="You never have to create an account or sign in. The app’s only optional sign-in is the Telegram connection for the bot library, covered in section 17.">هیچ‌وقت مجبور نیستی حساب بسازی یا وارد شوی. تنها ورود اختیاری اپ، اتصال تلگرام برای کتابخانه‌ی بات است که در بخش ۱۷ توضیح داده شده.</p></div>
+        </div>
+      </section>
+
+      <!-- ================= 02 THE THREE TABS ================= -->
+      <section class="doc-sec" id="tabs">
+        <div class="sec-head rv">
+          <span class="sec-num">02</span>
+          <div>
+            <div class="sec-kicker" data-fa="ناوبری" data-en="Navigation">ناوبری</div>
+            <h2 data-fa="سه زبانه‌ی اصلی: خانه، اکسپلور، کتابخانه" data-en="Three tabs: Home, Explore, Library">سه زبانه‌ی اصلی: خانه، اکسپلور، کتابخانه</h2>
+            <p class="sec-lead" data-fa="کل اپ روی سه زبانه‌ی پایین صفحه می‌چرخد و مینی‌پلیر همیشه بالای آن‌ها شناور است تا از هر جا بتوانی پخش را کنترل کنی." data-en="The whole app revolves around the three tabs at the bottom of the screen, and the mini-player floats above them so playback is always within reach.">کل اپ روی سه زبانه‌ی پایین صفحه می‌چرخد و مینی‌پلیر همیشه بالای آن‌ها شناور است تا از هر جا بتوانی پخش را کنترل کنی.</p>
+          </div>
+        </div>
+        <div class="doc-body">
+          <ul>
+            <li data-fa="<b>خانه (Home):</b> نقطه‌ی شروع شنیدن؛ پیشنهادهای سریع بر اساس ساعت روز، قفسه‌های آهنگ و آلبوم، تازه‌ترین انتشارها و کارهای جدید هنرمندهایی که دنبال می‌کنی. جزئیات در بخش ۳." data-en="<b>Home:</b> where listening starts — time-aware Quick Picks, shelves of songs and albums, the newest releases, and fresh drops from artists you follow. Details in section 3."><b>خانه (Home):</b> نقطه‌ی شروع شنیدن؛ پیشنهادهای سریع بر اساس ساعت روز، قفسه‌های آهنگ و آلبوم، تازه‌ترین انتشارها و کارهای جدید هنرمندهایی که دنبال می‌کنی. جزئیات در بخش ۳.</li>
+            <li data-fa="<b>اکسپلور (Explore):</b> کشف موسیقی بیرون از کتابخانه‌ات؛ چارت‌ها و ترندها، انتشارهای تازه و جست‌وجوی هوشمند. جزئیات در بخش ۴." data-en="<b>Explore:</b> discovery beyond your own library — charts and trending songs, new releases, and smart search. Details in section 4."><b>اکسپلور (Explore):</b> کشف موسیقی بیرون از کتابخانه‌ات؛ چارت‌ها و ترندها، انتشارهای تازه و جست‌وجوی هوشمند. جزئیات در بخش ۴.</li>
+            <li data-fa="<b>کتابخانه (Library):</b> همه‌ی دارایی خودت؛ آهنگ‌ها، آلبوم‌ها، هنرمندها، علاقه‌مندی‌ها، پلی‌لیست‌ها و کپسول «امکانات» که بازی‌ها، نقشه، کلمات، ری‌کپ و Music DNA آن‌جا زندگی می‌کنند. جزئیات در بخش ۵." data-en="<b>Library:</b> everything that is yours — songs, albums, artists, favourites, playlists, and the Features capsule where games, the map, words, recap and Music DNA live. Details in section 5."><b>کتابخانه (Library):</b> همه‌ی دارایی خودت؛ آهنگ‌ها، آلبوم‌ها، هنرمندها، علاقه‌مندی‌ها، پلی‌لیست‌ها و کپسول «امکانات» که بازی‌ها، نقشه، کلمات، ری‌کپ و Music DNA آن‌جا زندگی می‌کنند. جزئیات در بخش ۵.</li>
+          </ul>
+          <p data-fa="در بیشتر صفحه‌ها، نگه‌داشتن انگشت روی هر آیتم (آهنگ، آلبوم، هنرمند) منوی کارهایش را باز می‌کند؛ مثل افزودن به پلی‌لیست، شروع رادیو یا رفتن به صفحه‌ی هنرمند." data-en="On most screens, long-pressing any item — a song, an album, an artist — opens its action menu: add to a playlist, start a radio, jump to the artist page, and more.">در بیشتر صفحه‌ها، نگه‌داشتن انگشت روی هر آیتم (آهنگ، آلبوم، هنرمند) منوی کارهایش را باز می‌کند؛ مثل افزودن به پلی‌لیست، شروع رادیو یا رفتن به صفحه‌ی هنرمند.</p>
+        </div>
+      </section>
+
+      <!-- ================= 03 HOME ================= -->
+      <section class="doc-sec" id="home">
+        <div class="sec-head rv">
+          <span class="sec-num">03</span>
+          <div>
+            <div class="sec-kicker" data-fa="زبانه‌ی خانه" data-en="The Home tab">زبانه‌ی خانه</div>
+            <h2 data-fa="خانه؛ جایی که شنیدن شروع می‌شود" data-en="Home — where listening starts">خانه؛ جایی که شنیدن شروع می‌شود</h2>
+            <p class="sec-lead" data-fa="خانه صفحه‌ای زنده است که از خود کتابخانه‌ات ساخته می‌شود و در طول روز تغییر می‌کند؛ هر بار که بازش کنی، چیزی آماده‌ی پخش دارد." data-en="Home is a living page built from your own library that shifts through the day — every time you open it, something is ready to play.">خانه صفحه‌ای زنده است که از خود کتابخانه‌ات ساخته می‌شود و در طول روز تغییر می‌کند؛ هر بار که بازش کنی، چیزی آماده‌ی پخش دارد.</p>
+          </div>
+        </div>
+        <div class="doc-body">
+          <h3 data-fa="پیشنهادهای سریع (Quick Picks)" data-en="Quick Picks">پیشنهادهای سریع (Quick Picks)</h3>
+          <p data-fa="ردیف اول خانه «پیشنهادهای سریع» است: آهنگ‌هایی از کتابخانه‌ات که با ساعت روز جورند — صبح، ظهر، عصر و شب هرکدام حال‌وهوای خودشان را دارند و انتخاب‌ها با عادت‌های شنیدنت ترکیب می‌شوند تا معمولاً همان چیزی جلویت باشد که همان لحظه می‌خواهی بشنوی." data-en="The first row on Home is Quick Picks: songs from your library matched to the time of day — morning, midday, evening and night each have their own mood — blended with your listening habits, so what you want to hear is usually already in front of you.">ردیف اول خانه «پیشنهادهای سریع» است: آهنگ‌هایی از کتابخانه‌ات که با ساعت روز جورند — صبح، ظهر، عصر و شب هرکدام حال‌وهوای خودشان را دارند و انتخاب‌ها با عادت‌های شنیدنت ترکیب می‌شوند تا معمولاً همان چیزی جلویت باشد که همان لحظه می‌خواهی بشنوی.</p>
+          <h3 data-fa="قفسه‌ها" data-en="Shelves">قفسه‌ها</h3>
+          <p data-fa="زیر پیشنهادهای سریع، قفسه‌های افقی آهنگ و آلبوم از کتابخانه‌ات می‌آیند؛ از شنیده‌های اخیر و پرشنونده‌ها تا انتخاب‌هایی از هنرمندهای محبوبت. روی هر آیتم بزنی پخش شروع می‌شود و با نگه‌داشتن انگشت، منوی کامل کارهایش را می‌بینی." data-en="Below Quick Picks sit horizontal shelves of songs and albums from your library — recent plays, most-played tracks, picks from your favourite artists. Tap anything to play it; long-press for its full action menu.">زیر پیشنهادهای سریع، قفسه‌های افقی آهنگ و آلبوم از کتابخانه‌ات می‌آیند؛ از شنیده‌های اخیر و پرشنونده‌ها تا انتخاب‌هایی از هنرمندهای محبوبت. روی هر آیتم بزنی پخش شروع می‌شود و با نگه‌داشتن انگشت، منوی کامل کارهایش را می‌بینی.</p>
+          <h3 data-fa="انتشارهای تازه و هنرمندهای دنبال‌شده" data-en="New releases &amp; followed artists">انتشارهای تازه و هنرمندهای دنبال‌شده</h3>
+          <ul>
+            <li data-fa="<b>انتشارهای تازه (New Releases):</b> قفسه‌ای از تازه‌ترین کارهای منتشرشده که با اینترنت به‌روز می‌شود تا از انتشارهای جدید دنیای موسیقی عقب نمانی." data-en="<b>New Releases:</b> a shelf of the freshest releases, refreshed online so you never miss what just came out."><b>انتشارهای تازه (New Releases):</b> قفسه‌ای از تازه‌ترین کارهای منتشرشده که با اینترنت به‌روز می‌شود تا از انتشارهای جدید دنیای موسیقی عقب نمانی.</li>
+            <li data-fa="<b>کارهای جدید هنرمندهای دنبال‌شده:</b> اگر هنرمندی را دنبال کرده باشی (بخش ۱۳)، انتشارهای تازه‌اش در قفسه‌ای جدا در خانه ظاهر می‌شود." data-en="<b>New from artists you follow:</b> if you follow an artist (section 13), their latest releases appear in a dedicated shelf on Home."><b>کارهای جدید هنرمندهای دنبال‌شده:</b> اگر هنرمندی را دنبال کرده باشی (بخش ۱۳)، انتشارهای تازه‌اش در قفسه‌ای جدا در خانه ظاهر می‌شود.</li>
+          </ul>
+          <div class="tip"><b data-fa="نکته:" data-en="Tip:">نکته:</b><p data-fa="خانه عمداً فقط موسیقی است. بازی‌ها، نقشه، کلمات، ری‌کپ و Music DNA داخل کپسول «امکانات» در کتابخانه‌اند تا خانه خلوت و سریع بماند (بخش ۵)." data-en="Home is deliberately music-only. Games, the map, words, recap and Music DNA live in the Features capsule in Library, so Home stays clean and fast (section 5).">خانه عمداً فقط موسیقی است. بازی‌ها، نقشه، کلمات، ری‌کپ و Music DNA داخل کپسول «امکانات» در کتابخانه‌اند تا خانه خلوت و سریع بماند (بخش ۵).</p></div>
+        </div>
+      </section>
+
+      <!-- ================= 04 EXPLORE & SEARCH ================= -->
+      <section class="doc-sec" id="explore">
+        <div class="sec-head rv">
+          <span class="sec-num">04</span>
+          <div>
+            <div class="sec-kicker" data-fa="اکسپلور و جست‌وجو" data-en="Explore &amp; search">اکسپلور و جست‌وجو</div>
+            <h2 data-fa="کشف آهنگ‌های تازه، پیدا کردن هر آهنگی" data-en="Discover something new, find anything fast">کشف آهنگ‌های تازه، پیدا کردن هر آهنگی</h2>
+            <p class="sec-lead" data-fa="اکسپلور پنجره‌ی اپ به بیرون از کتابخانه‌ی توست: این‌جا می‌بینی دنیا چه گوش می‌دهد و چه تازه منتشر شده؛ و جست‌وجو هم در کتابخانه‌ات می‌گردد، هم بیرون از آن." data-en="Explore is the app’s window beyond your library: see what the world is listening to and what just dropped. Search looks through your library and beyond it, too.">اکسپلور پنجره‌ی اپ به بیرون از کتابخانه‌ی توست: این‌جا می‌بینی دنیا چه گوش می‌دهد و چه تازه منتشر شده؛ و جست‌وجو هم در کتابخانه‌ات می‌گردد، هم بیرون از آن.</p>
+          </div>
+        </div>
+        <div class="doc-body">
+          <h3 data-fa="چارت‌ها و ترندها" data-en="Charts &amp; trending">چارت‌ها و ترندها</h3>
+          <p data-fa="در اکسپلور فهرست آهنگ‌های داغ و چارت‌های روز را می‌بینی. همین چارت‌ها وقتی هنوز چیزی در جست‌وجو ننوشته‌ای هم نشان داده می‌شوند تا صفحه‌ی جست‌وجو هیچ‌وقت خالی و بی‌فایده نباشد — از همان‌جا می‌توانی پخش را شروع کنی." data-en="Explore shows trending songs and the day’s charts. The same charts also appear in search before you type anything, so the search screen is never an empty dead end — you can start playing right from there.">در اکسپلور فهرست آهنگ‌های داغ و چارت‌های روز را می‌بینی. همین چارت‌ها وقتی هنوز چیزی در جست‌وجو ننوشته‌ای هم نشان داده می‌شوند تا صفحه‌ی جست‌وجو هیچ‌وقت خالی و بی‌فایده نباشد — از همان‌جا می‌توانی پخش را شروع کنی.</p>
+          <h3 data-fa="جست‌وجوی هوشمند" data-en="Smart search">جست‌وجوی هوشمند</h3>
+          <ul>
+            <li data-fa="<b>فهم تفاوت حروف فارسی و عربی:</b> جست‌وجو تفاوت‌هایی مثل «ی» و «ي» یا «ک» و «ك» را نادیده می‌گیرد؛ یعنی هر جور بنویسی، آهنگت پیدا می‌شود." data-en="<b>Understands Persian and Arabic letter variants:</b> search ignores differences like ی vs ي or ک vs ك, so your song is found however you type it."><b>فهم تفاوت حروف فارسی و عربی:</b> جست‌وجو تفاوت‌هایی مثل «ی» و «ي» یا «ک» و «ك» را نادیده می‌گیرد؛ یعنی هر جور بنویسی، آهنگت پیدا می‌شود.</li>
+            <li data-fa="<b>همه‌جا می‌گردد:</b> عنوان آهنگ، نام هنرمند و آلبوم، هم در کتابخانه‌ی خودت و هم در نتایج بیرونی." data-en="<b>Searches everywhere:</b> song titles, artist names and albums — in your own library and in outside results."><b>همه‌جا می‌گردد:</b> عنوان آهنگ، نام هنرمند و آلبوم، هم در کتابخانه‌ی خودت و هم در نتایج بیرونی.</li>
+            <li data-fa="<b>انتشارهای تازه:</b> بخش انتشارهای جدید اکسپلور برای وقتی است که دنبال تازگی هستی، نه آهنگ خاصی." data-en="<b>New releases:</b> Explore’s new-release shelves are there for when you want something fresh rather than something specific."><b>انتشارهای تازه:</b> بخش انتشارهای جدید اکسپلور برای وقتی است که دنبال تازگی هستی، نه آهنگ خاصی.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ================= 05 LIBRARY ================= -->
+      <section class="doc-sec" id="library">
+        <div class="sec-head rv">
+          <span class="sec-num">05</span>
+          <div>
+            <div class="sec-kicker" data-fa="زبانه‌ی کتابخانه" data-en="The Library tab">زبانه‌ی کتابخانه</div>
+            <h2 data-fa="کتابخانه؛ همه‌ی دارایی تو، یک‌جا" data-en="Library — everything that is yours, in one place">کتابخانه؛ همه‌ی دارایی تو، یک‌جا</h2>
+            <p class="sec-lead" data-fa="کتابخانه خانه‌ی اصلی موسیقی توست: از بالای صفحه می‌توانی بین نماهای مختلف جابه‌جا شوی و پایین‌تر، هنرمندهای دنبال‌شده و کپسول امکانات را پیدا می‌کنی." data-en="Library is the home base of your music: switch between views from the chips at the top, and find your followed artists and the Features capsule further down.">کتابخانه خانه‌ی اصلی موسیقی توست: از بالای صفحه می‌توانی بین نماهای مختلف جابه‌جا شوی و پایین‌تر، هنرمندهای دنبال‌شده و کپسول امکانات را پیدا می‌کنی.</p>
+          </div>
+        </div>
+        <div class="doc-body">
+          <h3 data-fa="نماها" data-en="The views">نماها</h3>
+          <ul>
+            <li data-fa="<b>آهنگ‌ها:</b> همه‌ی آهنگ‌های گوشی در یک فهرست (یا شبکه) کامل، با امکان مرتب‌سازی و پخش مستقیم." data-en="<b>Songs:</b> every song on your phone in one full list (or grid), with sorting and instant playback."><b>آهنگ‌ها:</b> همه‌ی آهنگ‌های گوشی در یک فهرست (یا شبکه) کامل، با امکان مرتب‌سازی و پخش مستقیم.</li>
+            <li data-fa="<b>آلبوم‌ها:</b> کتابخانه به تفکیک آلبوم، با کاور هر آلبوم." data-en="<b>Albums:</b> your library grouped by album, with each album’s artwork."><b>آلبوم‌ها:</b> کتابخانه به تفکیک آلبوم، با کاور هر آلبوم.</li>
+            <li data-fa="<b>هنرمندها:</b> فهرست هنرمندها؛ ورود به صفحه‌ی هر هنرمند با همه‌ی آهنگ‌هایش (بخش ۱۳)." data-en="<b>Artists:</b> the artist list; open any artist’s page to see all of their songs (section 13)."><b>هنرمندها:</b> فهرست هنرمندها؛ ورود به صفحه‌ی هر هنرمند با همه‌ی آهنگ‌هایش (بخش ۱۳).</li>
+            <li data-fa="<b>علاقه‌مندی‌ها:</b> آهنگ‌هایی که قلب زده‌ای، جدا و دم دست." data-en="<b>Favourites:</b> the songs you have hearted, kept separate and close."><b>علاقه‌مندی‌ها:</b> آهنگ‌هایی که قلب زده‌ای، جدا و دم دست.</li>
+            <li data-fa="<b>پلی‌لیست‌ها:</b> پلی‌لیست‌های ساخته‌ی خودت و پلی‌لیست‌های هوشمند (بخش ۱۲)." data-en="<b>Playlists:</b> playlists you built yourself, plus smart ones (section 12)."><b>پلی‌لیست‌ها:</b> پلی‌لیست‌های ساخته‌ی خودت و پلی‌لیست‌های هوشمند (بخش ۱۲).</li>
+          </ul>
+          <h3 data-fa="کپسول «امکانات» (Features)" data-en="The Features capsule">کپسول «امکانات» (Features)</h3>
+          <p data-fa="در کتابخانه، بعد از چیپ پلی‌لیست‌ها، کپسول «امکانات» را می‌بینی: یک بنر قرمز برای بازی‌ها با مجموع امتیاز همیشگی‌ات، دو کاشی برای «نقشه‌ی موسیقی» و «کلمات من»، و دو ردیف باریک برای «ری‌کپ» و «Music DNA». همه‌ی بخش‌های سرگرمی و یادگیری اپ از همین‌جا باز می‌شوند تا خانه فقط برای موسیقی بماند." data-en="In Library, right after the Playlists chip, you will find the Features capsule: a red hero banner for the games with your lifetime score, two tiles for Music Map and My Words, and two slim rows for Recap and Music DNA. Every playful and learning part of the app opens from here, so Home can stay purely about music.">در کتابخانه، بعد از چیپ پلی‌لیست‌ها، کپسول «امکانات» را می‌بینی: یک بنر قرمز برای بازی‌ها با مجموع امتیاز همیشگی‌ات، دو کاشی برای «نقشه‌ی موسیقی» و «کلمات من»، و دو ردیف باریک برای «ری‌کپ» و «Music DNA». همه‌ی بخش‌های سرگرمی و یادگیری اپ از همین‌جا باز می‌شوند تا خانه فقط برای موسیقی بماند.</p>
+          <h3 data-fa="هنرمندهای دنبال‌شده" data-en="Followed artists">هنرمندهای دنبال‌شده</h3>
+          <p data-fa="ریل هنرمندهایی که دنبال می‌کنی هم در کتابخانه است — با عکس گرد و حلقه‌ی طلایی دورشان — حتی هنرمندی که هنوز آهنگی از او روی گوشی‌ات نیست. درباره‌ی دنبال‌کردن در بخش ۱۳ بیشتر گفته شده." data-en="The rail of artists you follow also lives in Library — round photos with a gold ring — including artists you do not have any songs from yet. Following is covered in section 13.">ریل هنرمندهایی که دنبال می‌کنی هم در کتابخانه است — با عکس گرد و حلقه‌ی طلایی دورشان — حتی هنرمندی که هنوز آهنگی از او روی گوشی‌ات نیست. درباره‌ی دنبال‌کردن در بخش ۱۳ بیشتر گفته شده.</p>
+        </div>
+      </section>
+
+      <!-- ================= 06 PLAYBACK ================= -->
+      <section class="doc-sec" id="playback">
+        <div class="sec-head rv">
+          <span class="sec-num">06</span>
+          <div>
+            <div class="sec-kicker" data-fa="پخش" data-en="Playback">پخش</div>
+            <h2 data-fa="پخش و صفحه‌ی «در حال پخش»" data-en="Playback &amp; the Now Playing screen">پخش و صفحه‌ی «در حال پخش»</h2>
+            <p class="sec-lead" data-fa="قلب اپ، پخش‌کننده‌اش است: یک مینی‌پلیر همیشه حاضر که با یک کشیدن انگشت به صفحه‌ی کامل «در حال پخش» تبدیل می‌شود و همه‌ی کنترل‌های حرفه‌ای را در خود دارد." data-en="The player is the heart of the app: an always-present mini-player that a single drag turns into the full Now Playing screen, with every serious control inside.">قلب اپ، پخش‌کننده‌اش است: یک مینی‌پلیر همیشه حاضر که با یک کشیدن انگشت به صفحه‌ی کامل «در حال پخش» تبدیل می‌شود و همه‌ی کنترل‌های حرفه‌ای را در خود دارد.</p>
+          </div>
+        </div>
+        <div class="doc-body">
+          <h3 data-fa="مینی‌پلیر و «در حال پخش»" data-en="Mini-player &amp; Now Playing">مینی‌پلیر و «در حال پخش»</h3>
+          <ul>
+            <li data-fa="<b>مینی‌پلیر:</b> نوار باریک پایین صفحه با کاور، عنوان و دکمه‌های اصلی. روی آن بزن یا به بالا بکش تا صفحه‌ی کامل «در حال پخش» باز شود؛ بستنش هم با کشیدن به پایین است." data-en="<b>Mini-player:</b> the slim bar at the bottom with artwork, title and the main controls. Tap it or drag it up to open the full Now Playing screen; drag down to close it."><b>مینی‌پلیر:</b> نوار باریک پایین صفحه با کاور، عنوان و دکمه‌های اصلی. روی آن بزن یا به بالا بکش تا صفحه‌ی کامل «در حال پخش» باز شود؛ بستنش هم با کشیدن به پایین است.</li>
+            <li data-fa="<b>صف پخش (Up Next):</b> در صفحه‌ی «در حال پخش» با کشیدن به بالا فهرست «بعدی‌ها» را می‌بینی؛ ترتیب صف را همین‌جا مدیریت می‌کنی." data-en="<b>Up Next queue:</b> on the Now Playing screen, swipe up to see the Up Next list and manage the order right there."><b>صف پخش (Up Next):</b> در صفحه‌ی «در حال پخش» با کشیدن به بالا فهرست «بعدی‌ها» را می‌بینی؛ ترتیب صف را همین‌جا مدیریت می‌کنی.</li>
+            <li data-fa="<b>پخش تصادفی و تکرار:</b> شافل و حالت‌های تکرار (خاموش، تکرار همه، تکرار همین آهنگ) روی خود پخش‌کننده‌اند." data-en="<b>Shuffle &amp; repeat:</b> shuffle and repeat modes (off, repeat all, repeat one) sit right on the player."><b>پخش تصادفی و تکرار:</b> شافل و حالت‌های تکرار (خاموش، تکرار همه، تکرار همین آهنگ) روی خود پخش‌کننده‌اند.</li>
+          </ul>
+          <h3 data-fa="پخش حرفه‌ای" data-en="Serious playback">پخش حرفه‌ای</h3>
+          <ul>
+            <li data-fa="<b>بدون وقفه (Gapless):</b> آهنگ‌ها بدون سکوت بین‌شان پشت سر هم پخش می‌شوند؛ برای آلبوم‌های زنده و میکس‌ها حیاتی است." data-en="<b>Gapless playback:</b> tracks play back to back with no silence in between — essential for live albums and mixes."><b>بدون وقفه (Gapless):</b> آهنگ‌ها بدون سکوت بین‌شان پشت سر هم پخش می‌شوند؛ برای آلبوم‌های زنده و میکس‌ها حیاتی است.</li>
+            <li data-fa="<b>کراس‌فید:</b> انتهای هر آهنگ به‌آرامی در ابتدای آهنگ بعدی محو می‌شود تا پخش هیچ‌وقت ناگهانی قطع نشود." data-en="<b>Crossfade:</b> the end of each track gently fades into the start of the next, so the music never stops abruptly."><b>کراس‌فید:</b> انتهای هر آهنگ به‌آرامی در ابتدای آهنگ بعدی محو می‌شود تا پخش هیچ‌وقت ناگهانی قطع نشود.</li>
+            <li data-fa="<b>سرعت پخش:</b> سرعت آهنگ را کم یا زیاد کن؛ برای تمرین، رقص یا شنیدن دوباره‌ی جزئیات." data-en="<b>Playback speed:</b> slow a track down or speed it up — for practice, dancing, or hearing the details again."><b>سرعت پخش:</b> سرعت آهنگ را کم یا زیاد کن؛ برای تمرین، رقص یا شنیدن دوباره‌ی جزئیات.</li>
+            <li data-fa="<b>تایمر خواب:</b> بگو بعد از چند دقیقه موسیقی خودش خاموش شود و با خیال راحت بخواب." data-en="<b>Sleep timer:</b> tell the music to stop by itself after a set time, and fall asleep without worrying."><b>تایمر خواب:</b> بگو بعد از چند دقیقه موسیقی خودش خاموش شود و با خیال راحت بخواب.</li>
+          </ul>
+          <h3 data-fa="رادیو و بیرون از اپ" data-en="Radio, and beyond the app">رادیو و بیرون از اپ</h3>
+          <ul>
+            <li data-fa="<b>رادیوی هر آهنگ:</b> روی هر آهنگ انگشتت را نگه دار و «شروع رادیو» را بزن؛ پخشی بی‌پایان از آهنگ‌های هم‌حال‌وهوای همان آهنگ ساخته می‌شود." data-en="<b>Per-song radio:</b> long-press any song and choose “Start radio” — an endless stream of tracks in the same spirit is built for you."><b>رادیوی هر آهنگ:</b> روی هر آهنگ انگشتت را نگه دار و «شروع رادیو» را بزن؛ پخشی بی‌پایان از آهنگ‌های هم‌حال‌وهوای همان آهنگ ساخته می‌شود.</li>
+            <li data-fa="<b>رادیوی هنرمند:</b> از صفحه‌ی هنرمند هم می‌توانی رادیویی حول همان هنرمند و هم‌سبک‌هایش شروع کنی." data-en="<b>Artist radio:</b> from an artist page you can start a radio built around that artist and their kindred sounds."><b>رادیوی هنرمند:</b> از صفحه‌ی هنرمند هم می‌توانی رادیویی حول همان هنرمند و هم‌سبک‌هایش شروع کنی.</li>
+            <li data-fa="<b>کارت رسانه‌ی سیستم و Android Auto:</b> پخش با کارت رسانه‌ی استاندارد اندروید کنترل می‌شود (قفل صفحه و اعلان‌ها) و اپ روی Android Auto ماشین هم کار می‌کند." data-en="<b>System media card &amp; Android Auto:</b> playback is controlled through Android’s standard media card (lock screen and notifications), and the app works on your car’s Android Auto, too."><b>کارت رسانه‌ی سیستم و Android Auto:</b> پخش با کارت رسانه‌ی استاندارد اندروید کنترل می‌شود (قفل صفحه و اعلان‌ها) و اپ روی Android Auto ماشین هم کار می‌کند.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ================= 07 LYRICS ================= -->
+      <section class="doc-sec" id="lyrics">
+        <div class="sec-head rv">
+          <span class="sec-num">07</span>
+          <div>
+            <div class="sec-kicker" data-fa="متن ترانه" data-en="Lyrics">متن ترانه</div>
+            <h2 data-fa="متن همگام؛ خط‌به‌خط، دقیقاً با آهنگ" data-en="Synced lyrics — line by line, exactly with the song">متن همگام؛ خط‌به‌خط، دقیقاً با آهنگ</h2>
+            <p class="sec-lead" data-fa="برای بیشتر آهنگ‌ها، LE MUSIC متن زمان‌بندی‌شده پیدا می‌کند: خط در حال خوانده‌شدن روشن می‌شود و متن با آهنگ جلو می‌رود. متن‌ها از چند منبع مختلف جمع می‌شوند تا شانس پیدا شدن متن درست برای آهنگت بالا برود." data-en="For most songs, LE MUSIC finds timed lyrics: the line being sung lights up and the text rolls with the music. Lyrics are gathered from several different sources, so the right text for your song is found far more often.">برای بیشتر آهنگ‌ها، LE MUSIC متن زمان‌بندی‌شده پیدا می‌کند: خط در حال خوانده‌شدن روشن می‌شود و متن با آهنگ جلو می‌رود. متن‌ها از چند منبع مختلف جمع می‌شوند تا شانس پیدا شدن متن درست برای آهنگت بالا برود.</p>
+          </div>
+        </div>
+        <div class="doc-body">
+          <h3 data-fa="سه حالت نمایش" data-en="Three viewing states">سه حالت نمایش</h3>
+          <ul>
+            <li data-fa="<b>حالت عادی:</b> متن کنار صفحه‌ی «در حال پخش» قرار می‌گیرد و کاور آهنگ سر جایش است." data-en="<b>Normal:</b> lyrics sit alongside the Now Playing screen, with the artwork in place."><b>حالت عادی:</b> متن کنار صفحه‌ی «در حال پخش» قرار می‌گیرد و کاور آهنگ سر جایش است.</li>
+            <li data-fa="<b>حالت دونیمه (Split):</b> متن بخش اصلی صفحه را می‌گیرد و مینی‌پلیر پایین صفحه سنجاق می‌ماند تا هم بخوانی هم کنترل پخش دستت باشد." data-en="<b>Split:</b> lyrics take the main stage while the mini-player stays pinned at the bottom — read along and keep control at the same time."><b>حالت دونیمه (Split):</b> متن بخش اصلی صفحه را می‌گیرد و مینی‌پلیر پایین صفحه سنجاق می‌ماند تا هم بخوانی هم کنترل پخش دستت باشد.</li>
+            <li data-fa="<b>حالت تمام‌صفحه (Full):</b> متن کل صفحه را می‌پوشاند؛ برای وقتی که فقط می‌خواهی با آهنگ بخوانی." data-en="<b>Full:</b> lyrics cover the whole screen — for when you just want to sing along."><b>حالت تمام‌صفحه (Full):</b> متن کل صفحه را می‌پوشاند؛ برای وقتی که فقط می‌خواهی با آهنگ بخوانی.</li>
+          </ul>
+          <h3 data-fa="کار با متن" data-en="Working with the lyrics">کار با متن</h3>
+          <ul>
+            <li data-fa="<b>پرش با لمس خط:</b> روی هر خط بزنی، پخش دقیقاً از همان خط ادامه پیدا می‌کند." data-en="<b>Tap a line to jump:</b> tap any line and playback continues from exactly that line."><b>پرش با لمس خط:</b> روی هر خط بزنی، پخش دقیقاً از همان خط ادامه پیدا می‌کند.</li>
+            <li data-fa="<b>جبران زمان‌بندی (Offset):</b> اگر متن یک آهنگ کمی جلو یا عقب بود، برای همان آهنگ آفست مثبت یا منفی تنظیم کن؛ اپ انتخابت را برای آن آهنگ نگه می‌دارد." data-en="<b>Timing offset:</b> if one song’s lyrics run slightly early or late, set a positive or negative offset for that song — the app remembers it per song."><b>جبران زمان‌بندی (Offset):</b> اگر متن یک آهنگ کمی جلو یا عقب بود، برای همان آهنگ آفست مثبت یا منفی تنظیم کن؛ اپ انتخابت را برای آن آهنگ نگه می‌دارد.</li>
+            <li data-fa="<b>گزارش متن اشتباه:</b> اگر متنی که آمده مال این آهنگ نیست، دکمه‌ی «این متن اشتباه است» را بزن. اپ آن منبع را برای این آهنگ کنار می‌گذارد و دفعه‌ی بعد سراغ متن دیگری می‌رود." data-en="<b>Reporting wrong lyrics:</b> if the text that arrived belongs to a different song, tap “This text is wrong”. The app sets that source aside for this song and tries another text next time."><b>گزارش متن اشتباه:</b> اگر متنی که آمده مال این آهنگ نیست، دکمه‌ی «این متن اشتباه است» را بزن. اپ آن منبع را برای این آهنگ کنار می‌گذارد و دفعه‌ی بعد سراغ متن دیگری می‌رود.</li>
+            <li data-fa="<b>متن ساده (بدون زمان‌بندی):</b> اگر برای آهنگی متن همگام پیدا نشود ولی متن ساده‌اش باشد، همان نشان داده می‌شود تا بی‌متن نمانی." data-en="<b>Plain lyrics fallback:</b> if no synced text exists for a song but a plain one does, that is what you get — you are never left with nothing."><b>متن ساده (بدون زمان‌بندی):</b> اگر برای آهنگی متن همگام پیدا نشود ولی متن ساده‌اش باشد، همان نشان داده می‌شود تا بی‌متن نمانی.</li>
+            <li data-fa="<b>نمایش دوزبانه:</b> متن اصلی و ترجمه‌اش می‌توانند کنار هم دیده شوند؛ جزئیات ترجمه در بخش بعد است." data-en="<b>Bilingual display:</b> the original text and its translation can be shown side by side — translation is covered next."><b>نمایش دوزبانه:</b> متن اصلی و ترجمه‌اش می‌توانند کنار هم دیده شوند؛ جزئیات ترجمه در بخش بعد است.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ================= 08 TRANSLATION & MEANINGS ================= -->
+      <section class="doc-sec" id="translation">
+        <div class="sec-head rv">
+          <span class="sec-num">08</span>
+          <div>
+            <div class="sec-kicker" data-fa="ترجمه و معنی" data-en="Translation &amp; meanings">ترجمه و معنی</div>
+            <h2 data-fa="ترجمه‌ی خط‌به‌خط و معنی واقعی هر خط" data-en="Line-by-line translation, and what lines really mean">ترجمه‌ی خط‌به‌خط و معنی واقعی هر خط</h2>
+            <p class="sec-lead" data-fa="ترجمه‌ی LE MUSIC فقط برگردان کلمه‌ها نیست؛ قرار است بفهمی خواننده چه می‌گوید و چه منظوری دارد — با اصطلاح‌ها و کنایه‌هایش." data-en="Translation in LE MUSIC is not just swapping words — it is about understanding what the singer is saying and what they mean by it, idioms and all.">ترجمه‌ی LE MUSIC فقط برگردان کلمه‌ها نیست؛ قرار است بفهمی خواننده چه می‌گوید و چه منظوری دارد — با اصطلاح‌ها و کنایه‌هایش.</p>
+          </div>
+        </div>
+        <div class="doc-body">
+          <h3 data-fa="ترجمه‌ی متن ترانه" data-en="Lyrics translation">ترجمه‌ی متن ترانه</h3>
+          <ul>
+            <li data-fa="<b>خط‌به‌خط و همگام:</b> ترجمه‌ی هر خط کنار خودش می‌آید و با پخش جلو می‌رود؛ از دکمه‌های ترجمه روی نمای متن روشن و خاموش می‌شود." data-en="<b>Line by line, in sync:</b> each line’s translation sits beside it and moves with playback; toggle it from the translation controls on the lyrics view."><b>خط‌به‌خط و همگام:</b> ترجمه‌ی هر خط کنار خودش می‌آید و با پخش جلو می‌رود؛ از دکمه‌های ترجمه روی نمای متن روشن و خاموش می‌شود.</li>
+            <li data-fa="<b>پیش‌فرض فارسی:</b> زبان مقصد ترجمه به‌صورت پیش‌فرض فارسی است، فارغ از این‌که زبان خود اپ چه باشد." data-en="<b>Persian by default:</b> the translation target is Persian by default, regardless of the app’s own language."><b>پیش‌فرض فارسی:</b> زبان مقصد ترجمه به‌صورت پیش‌فرض فارسی است، فارغ از این‌که زبان خود اپ چه باشد.</li>
+            <li data-fa="<b>سوییچ فارسی/انگلیسی:</b> می‌توانی مقصد را بین فارسی و انگلیسی عوض کنی؛ انتخابت ذخیره می‌شود و دفعه‌ی بعد هم همان می‌ماند." data-en="<b>FA/EN target switch:</b> switch the target between Persian and English whenever you like — your choice is remembered for next time."><b>سوییچ فارسی/انگلیسی:</b> می‌توانی مقصد را بین فارسی و انگلیسی عوض کنی؛ انتخابت ذخیره می‌شود و دفعه‌ی بعد هم همان می‌ماند.</li>
+          </ul>
+          <h3 data-fa="معنی خط و معنی آهنگ" data-en="Meaning of a line, meaning of the song">معنی خط و معنی آهنگ</h3>
+          <ul>
+            <li data-fa="<b>«معنی این خط»:</b> برای هر خط می‌توانی توضیح معنایش را بگیری؛ اصطلاح‌ها، کنایه‌ها و بازی‌های زبانی همان خط در همان بافت آهنگ توضیح داده می‌شوند، نه معنی لغت‌نامه‌ای خشک." data-en="<b>“Meaning of this line”:</b> get any single line explained — its idioms, connotations and wordplay, understood inside the song’s own context, not a dry dictionary gloss."><b>«معنی این خط»:</b> برای هر خط می‌توانی توضیح معنایش را بگیری؛ اصطلاح‌ها، کنایه‌ها و بازی‌های زبانی همان خط در همان بافت آهنگ توضیح داده می‌شوند، نه معنی لغت‌نامه‌ای خشک.</li>
+            <li data-fa="<b>«معنی آهنگ»:</b> برای کل آهنگ یک جمع‌بندی می‌گیری: آهنگ درباره‌ی چیست و پیام و حس کلی‌اش چیست." data-en="<b>“Meaning of the song”:</b> a summary for the whole track — what the song is about, and its overall message and feeling."><b>«معنی آهنگ»:</b> برای کل آهنگ یک جمع‌بندی می‌گیری: آهنگ درباره‌ی چیست و پیام و حس کلی‌اش چیست.</li>
+            <li data-fa="<b>کارت متن ترانه (Lyrics Card):</b> از روی خط‌های انتخابی‌ات یک تصویر زیبا و آماده‌ی اشتراک‌گذاری ساخته می‌شود؛ برای فرستادن تکه‌ای از آهنگ برای دوستانت." data-en="<b>Lyrics Card:</b> turn selected lines into a beautiful, shareable image — made for sending a piece of a song to friends."><b>کارت متن ترانه (Lyrics Card):</b> از روی خط‌های انتخابی‌ات یک تصویر زیبا و آماده‌ی اشتراک‌گذاری ساخته می‌شود؛ برای فرستادن تکه‌ای از آهنگ برای دوستانت.</li>
+          </ul>
+          <div class="tip"><b data-fa="نکته:" data-en="Tip:">نکته:</b><p data-fa="دکمه‌های اشتراک‌گذاری و ترجمه روی نمای متن را همان‌جا که هستند پیدا می‌کنی؛ معنی هر خط هم نقطه‌ی شروع یادگیری کلمات بخش بعد است." data-en="The share and translate controls live right on the lyrics view — and a line’s meaning is also where the word learning of the next section begins.">دکمه‌های اشتراک‌گذاری و ترجمه روی نمای متن را همان‌جا که هستند پیدا می‌کنی؛ معنی هر خط هم نقطه‌ی شروع یادگیری کلمات بخش بعد است.</p></div>
+        </div>
+      </section>
+
+      <!-- ================= 09 MY WORDS ================= -->
+      <section class="doc-sec" id="words">
+        <div class="sec-head rv">
+          <span class="sec-num">09</span>
+          <div>
+            <div class="sec-kicker" data-fa="یادگیری زبان" data-en="Language learning">یادگیری زبان</div>
+            <h2 data-fa="کلمات من؛ زبان یاد بگیر، از دل آهنگ‌هایی که دوست داری" data-en="My Words — learn language from the songs you love">کلمات من؛ زبان یاد بگیر، از دل آهنگ‌هایی که دوست داری</h2>
+            <p class="sec-lead" data-fa="هر خط ترانه یک درس کوچک است. «کلمات من» کلمه‌های تازه را از همان خطی که شنیدی ذخیره می‌کند، معنیشان را در همان جمله بهت می‌دهد و با بازی و تکرار فاصله‌دار، برای همیشه در ذهنت نگه می‌دارد. مسیرش: <span class='path'>کتابخانه ← امکانات ← کلمات من</span>" data-en="Every lyric line is a tiny lesson. My Words saves new words from the exact line you heard them in, gives you their meaning inside that sentence, and keeps them in your memory for good with games and spaced repetition. Find it at <span class='path'>Library → Features → My Words</span>.">هر خط ترانه یک درس کوچک است. «کلمات من» کلمه‌های تازه را از همان خطی که شنیدی ذخیره می‌کند، معنیشان را در همان جمله بهت می‌دهد و با بازی و تکرار فاصله‌دار، برای همیشه در ذهنت نگه می‌دارد. مسیرش: <span class='path'>کتابخانه ← امکانات ← کلمات من</span></p>
+          </div>
+        </div>
+        <div class="doc-body">
+          <h3 data-fa="ذخیره کردن کلمه" data-en="Saving words">ذخیره کردن کلمه</h3>
+          <ul>
+            <li data-fa="<b>از یک خط:</b> روی کارت متن ترانه، گزینه‌ی یادگیری کلمات همان خط را بزن و کلمه‌هایی را که می‌خواهی بردار؛ هر کلمه با همان خط و همان آهنگ ذخیره می‌شود." data-en="<b>From a line:</b> on the Lyrics Card, choose to learn the words of that line and pick the ones you want — each word is saved together with its line and its song."><b>از یک خط:</b> روی کارت متن ترانه، گزینه‌ی یادگیری کلمات همان خط را بزن و کلمه‌هایی را که می‌خواهی بردار؛ هر کلمه با همان خط و همان آهنگ ذخیره می‌شود.</li>
+            <li data-fa="<b>افزودن گروهی از کل خط:</b> ردیف «افزودن کلمه» می‌تواند همه‌ی کلمه‌های یک خط را یک‌جا به کلمات من اضافه کند؛ اگر دوباره همان خط را اضافه کنی، چیزی دوبار ذخیره نمی‌شود." data-en="<b>Bulk-add a whole line:</b> the “Add word” row can harvest every word of a line into My Words at once — add the same line twice and nothing is duplicated."><b>افزودن گروهی از کل خط:</b> ردیف «افزودن کلمه» می‌تواند همه‌ی کلمه‌های یک خط را یک‌جا به کلمات من اضافه کند؛ اگر دوباره همان خط را اضافه کنی، چیزی دوبار ذخیره نمی‌شود.</li>
+            <li data-fa="<b>هر بارِ یک کلمه، جدا:</b> اگر یک کلمه در دو آهنگ مختلف بیاید، برای هر کدام کارت خودش را دارد — با جمله، معنی و پیشرفت خودش." data-en="<b>Each occurrence is its own card:</b> if the same word appears in two different songs, it gets a separate card for each — with its own sentence, meaning and progress."><b>هر بارِ یک کلمه، جدا:</b> اگر یک کلمه در دو آهنگ مختلف بیاید، برای هر کدام کارت خودش را دارد — با جمله، معنی و پیشرفت خودش.</li>
+          </ul>
+          <h3 data-fa="معنی، زبان و تلفظ" data-en="Meaning, language &amp; pronunciation">معنی، زبان و تلفظ</h3>
+          <ul>
+            <li data-fa="<b>معنی در بافت جمله:</b> معنی هر کلمه با توجه به همان جمله‌ای که در آن آمده داده می‌شود؛ یک کلمه‌ی چندمعنایی دقیقاً با همان معنای درستش در آن خط." data-en="<b>Meaning in context:</b> each word’s meaning is given for the sentence it appears in — a word with several senses gets exactly the right one for that line."><b>معنی در بافت جمله:</b> معنی هر کلمه با توجه به همان جمله‌ای که در آن آمده داده می‌شود؛ یک کلمه‌ی چندمعنایی دقیقاً با همان معنای درستش در آن خط.</li>
+            <li data-fa="<b>زبان خود کلمه:</b> زبان هر کلمه خودش تشخیص داده می‌شود — ترکی، انگلیسی، فرانسوی، عربی و چند زبان دیگر — و روی کارتش می‌ماند." data-en="<b>The word’s own language:</b> every word’s language is detected — Turkish, English, French, Arabic and more — and stored on its card."><b>زبان خود کلمه:</b> زبان هر کلمه خودش تشخیص داده می‌شود — ترکی، انگلیسی، فرانسوی، عربی و چند زبان دیگر — و روی کارتش می‌ماند.</li>
+            <li data-fa="<b>تلفظ:</b> دکمه‌ی پخش کنار هر کلمه، آن را با صدای همان زبان خودش می‌خواند." data-en="<b>Pronunciation:</b> the play button beside a word speaks it aloud in its own language."><b>تلفظ:</b> دکمه‌ی پخش کنار هر کلمه، آن را با صدای همان زبان خودش می‌خواند.</li>
+            <li data-fa="<b>پر کردن همه‌ی معنی‌ها:</b> دکمه‌ی «پر کردن معنی همه‌ی کلمه‌ها» معنی کلمه‌هایی را که هنوز معنی ندارند، یکی‌یکی و خودکار کامل می‌کند — با نمایش پیشرفت و امکان لغو وسط کار." data-en="<b>Fill meanings for all words:</b> one button completes the meanings of every word that still lacks one, automatically and one by one — with live progress and the option to cancel midway."><b>پر کردن همه‌ی معنی‌ها:</b> دکمه‌ی «پر کردن معنی همه‌ی کلمه‌ها» معنی کلمه‌هایی را که هنوز معنی ندارند، یکی‌یکی و خودکار کامل می‌کند — با نمایش پیشرفت و امکان لغو وسط کار.</li>
+          </ul>
+          <h3 data-fa="دسته‌بندی و مرور" data-en="Organisation &amp; review">دسته‌بندی و مرور</h3>
+          <ul>
+            <li data-fa="<b>گروه‌بندی بر اساس آهنگ و هنرمند:</b> کلماتت بر اساس آهنگ و هنرمندی که از آن آمده‌اند دسته‌بندی می‌شوند، تازه‌ترین‌ها اول؛ کلمات بی‌آهنگ آخر فهرست‌اند." data-en="<b>Grouped by song and artist:</b> your words are grouped by the song and artist they came from, newest first; words without a song sit at the end."><b>گروه‌بندی بر اساس آهنگ و هنرمند:</b> کلماتت بر اساس آهنگ و هنرمندی که از آن آمده‌اند دسته‌بندی می‌شوند، تازه‌ترین‌ها اول؛ کلمات بی‌آهنگ آخر فهرست‌اند.</li>
+            <li data-fa="<b>تکرار فاصله‌دار (لایتنر):</b> هر کلمه در جعبه‌ی لایتنر خودش حرکت می‌کند؛ هرچه درست‌تر جواب بدهی، دیرتر برمی‌گردد (از ده دقیقه تا چند روز بعد) تا دقیقاً وقتی مرورش کنی که نزدیک فراموشی است." data-en="<b>Spaced repetition (Leitner):</b> each word moves through its own Leitner boxes — the better you know it, the later it returns (from ten minutes to days later), so you review it just before you would forget it."><b>تکرار فاصله‌دار (لایتنر):</b> هر کلمه در جعبه‌ی لایتنر خودش حرکت می‌کند؛ هرچه درست‌تر جواب بدهی، دیرتر برمی‌گردد (از ده دقیقه تا چند روز بعد) تا دقیقاً وقتی مرورش کنی که نزدیک فراموشی است.</li>
+            <li data-fa="<b>فلش‌کارت:</b> کارت‌ها را ورق بزن، حدس بزن، برگردان و معنی و جمله‌اش را ببین." data-en="<b>Flashcards:</b> flip through the cards, guess, turn them over and see the meaning with its sentence."><b>فلش‌کارت:</b> کارت‌ها را ورق بزن، حدس بزن، برگردان و معنی و جمله‌اش را ببین.</li>
+          </ul>
+          <h3 data-fa="آزمون کلمات؛ ۱۳ قالب بازی" data-en="The word quiz — 13 game formats">آزمون کلمات؛ ۱۳ قالب بازی</h3>
+          <p data-fa="آزمون کلمات من فقط چهارگزینه‌ای خشک نیست؛ هر کلمه در قالب‌های متنوعی ازت پرسیده می‌شود و قالب هر کلمه با دفعه‌ی قبلش فرق می‌کند. هر ۱۳ قالب این‌ها هستند:" data-en="The My Words quiz is far more than dry multiple choice — every word is asked in varied formats, and a word’s format differs from the last time you saw it. All 13 formats:">آزمون کلمات من فقط چهارگزینه‌ای خشک نیست؛ هر کلمه در قالب‌های متنوعی ازت پرسیده می‌شود و قالب هر کلمه با دفعه‌ی قبلش فرق می‌کند. هر ۱۳ قالب این‌ها هستند:</p>
+          <ul>
+            <li data-fa="چندگزینه‌ای کلمه ← معنی و برعکسش (معنی ← کلمه)" data-en="Multiple choice in both directions: word → meaning and meaning → word">چندگزینه‌ای کلمه ← معنی و برعکسش (معنی ← کلمه)</li>
+            <li data-fa="شنیداری: کلمه را بشنو و جواب را انتخاب کن، یا بشنو و خودت تایپ کن" data-en="Listening questions: hear the word and pick the answer, or hear it and type it yourself">شنیداری: کلمه را بشنو و جواب را انتخاب کن، یا بشنو و خودت تایپ کن</li>
+            <li data-fa="کلمه‌ی ناقص: حروف جاافتاده را کامل کن؛ یا کاشی‌های حروف را به ترتیب درست بچین" data-en="Missing letters: complete the word — or arrange the letter tiles in the right order">کلمه‌ی ناقص: حروف جاافتاده را کامل کن؛ یا کاشی‌های حروف را به ترتیب درست بچین</li>
+            <li data-fa="جای خالی در خط ترانه و مرتب‌کردن کلمات به‌هم‌ریخته‌ی همان خط" data-en="Gap-fill inside the lyric line, and reordering the line’s shuffled words">جای خالی در خط ترانه و مرتب‌کردن کلمات به‌هم‌ریخته‌ی همان خط</li>
+            <li data-fa="درست یا غلط: معنی نشان‌داده‌شده درست است یا نه؛ و درست یا غلطِ کاربرد کلمه" data-en="True or false: is the shown meaning correct — and true/false usage questions">درست یا غلط: معنی نشان‌داده‌شده درست است یا نه؛ و درست یا غلطِ کاربرد کلمه</li>
+            <li data-fa="انتخاب تلفظ درست و انتخاب نزدیک‌ترین معنی" data-en="Pick the correct pronunciation, and pick the closest meaning">انتخاب تلفظ درست و انتخاب نزدیک‌ترین معنی</li>
+            <li data-fa="جفت‌کردن کلمه‌ها و معنی‌ها در شبکه‌ی ۵×۵" data-en="Match-pairs: connect words and meanings on a 5×5 grid">جفت‌کردن کلمه‌ها و معنی‌ها در شبکه‌ی ۵×۵</li>
+          </ul>
+          <h3 data-fa="دور کامل، حالت بی‌پایان و حلقه‌ی تعمیر" data-en="Full rounds, endless mode &amp; the repair loop">دور کامل، حالت بی‌پایان و حلقه‌ی تعمیر</h3>
+          <ul>
+            <li data-fa="<b>دور کامل:</b> در آزمون معمولیِ یک آهنگ یا یک هنرمند، هر کلمه دقیقاً یک بار پرسیده می‌شود تا همه‌ی کلماتت پوشش داده شوند؛ بعد از آن تازه دور بعد شروع می‌شود." data-en="<b>Full rounds:</b> in a normal quiz scoped to one song or one artist, every word is asked exactly once before any repeat — full coverage, then a fresh round begins."><b>دور کامل:</b> در آزمون معمولیِ یک آهنگ یا یک هنرمند، هر کلمه دقیقاً یک بار پرسیده می‌شود تا همه‌ی کلماتت پوشش داده شوند؛ بعد از آن تازه دور بعد شروع می‌شود.</li>
+            <li data-fa="<b>حالت بی‌پایان:</b> آزمون تا هر وقت خواستی ادامه دارد و نتیجه‌ات فقط یک بار، در پایان، ثبت می‌شود." data-en="<b>Endless mode:</b> the quiz runs for as long as you like, and your result is recorded exactly once, at the end."><b>حالت بی‌پایان:</b> آزمون تا هر وقت خواستی ادامه دارد و نتیجه‌ات فقط یک بار، در پایان، ثبت می‌شود.</li>
+            <li data-fa="<b>حلقه‌ی تعمیر:</b> کلمه‌ای را که اشتباه جواب بدهی گم نمی‌شود؛ چند سؤال بعد، با یک قالب دیگر برمی‌گردد تا یک بار درستش کنی — این برگشتن‌ها نمره ندارند و فقط برای جا افتادن کلمه‌اند، تا حداکثر سه تلاش." data-en="<b>The repair loop:</b> a word you miss is never lost — it returns a few questions later in a different format until you get it right once. Repairs are ungraded and exist only to make the word stick, up to three attempts."><b>حلقه‌ی تعمیر:</b> کلمه‌ای را که اشتباه جواب بدهی گم نمی‌شود؛ چند سؤال بعد، با یک قالب دیگر برمی‌گردد تا یک بار درستش کنی — این برگشتن‌ها نمره ندارند و فقط برای جا افتادن کلمه‌اند، تا حداکثر سه تلاش.</li>
+            <li data-fa="<b>آزمون محدود به آهنگ یا هنرمند:</b> می‌توانی آزمون را فقط روی کلمات یک آهنگ خاص، یا همه‌ی کلمات یک هنرمند (اگر دست‌کم دو آهنگ داشته باشد) اجرا کنی؛ گزینه‌های غلط آزمون از همان زبان کلمه انتخاب می‌شوند تا منصفانه باشد." data-en="<b>Scoped quizzes:</b> run a quiz on just one song’s words, or on all of one artist’s words (when they span at least two songs); wrong options are drawn from the word’s own language, to keep it fair."><b>آزمون محدود به آهنگ یا هنرمند:</b> می‌توانی آزمون را فقط روی کلمات یک آهنگ خاص، یا همه‌ی کلمات یک هنرمند (اگر دست‌کم دو آهنگ داشته باشد) اجرا کنی؛ گزینه‌های غلط آزمون از همان زبان کلمه انتخاب می‌شوند تا منصفانه باشد.</li>
+            <li data-fa="<b>کمبوی امتیاز:</b> جواب‌های درستِ پشت سر هم ضریب می‌گیرند — از سه‌تای پیاپی ×۲ و از پنج‌تا ×۳ — پس ریتم گرفتن واقعاً به نفع توست." data-en="<b>Combo scoring:</b> correct answers in a row earn multipliers — ×2 from three in a row, ×3 from five — so getting on a roll really pays."><b>کمبوی امتیاز:</b> جواب‌های درستِ پشت سر هم ضریب می‌گیرند — از سه‌تای پیاپی ×۲ و از پنج‌تا ×۳ — پس ریتم گرفتن واقعاً به نفع توست.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ================= 10 GAMES ================= -->
+      <section class="doc-sec" id="games">
+        <div class="sec-head rv">
+          <span class="sec-num">10</span>
+          <div>
+            <div class="sec-kicker" data-fa="بازی‌ها" data-en="Games">بازی‌ها</div>
+            <h2 data-fa="بازی‌های موسیقی؛ با آهنگ‌های واقعی" data-en="Music games — played with real songs">بازی‌های موسیقی؛ با آهنگ‌های واقعی</h2>
+            <p class="sec-lead" data-fa="همه‌ی بازی‌ها از <span class='path'>کتابخانه ← امکانات</span> باز می‌شوند. بنر قرمز بازی‌ها مجموع امتیاز همیشگی‌ات را نشان می‌دهد و هر بازی آمار خودش را دارد." data-en="All games open from <span class='path'>Library → Features</span>. The red games banner shows your lifetime total score, and every game keeps its own stats.">همه‌ی بازی‌ها از <span class='path'>کتابخانه ← امکانات</span> باز می‌شوند. بنر قرمز بازی‌ها مجموع امتیاز همیشگی‌ات را نشان می‌دهد و هر بازی آمار خودش را دارد.</p>
+          </div>
+        </div>
+        <div class="doc-body">
+          <h3 data-fa="حدس آهنگ" data-en="Guess the Song">حدس آهنگ</h3>
+          <ul>
+            <li data-fa="<b>دسته‌ها:</b> ترکی، فارسی یا جهانی — هر دسته از کاتالوگ واقعی همان صحنه سؤال می‌سازد و سؤال‌ها مدام تازه می‌شوند؛ آهنگی که بازی کرده‌ای به این زودی‌ها برنمی‌گردد." data-en="<b>Categories:</b> Turkish, Persian or World — each builds questions from that scene’s real catalogue, refreshed constantly; a song you have already played will not come back any time soon."><b>دسته‌ها:</b> ترکی، فارسی یا جهانی — هر دسته از کاتالوگ واقعی همان صحنه سؤال می‌سازد و سؤال‌ها مدام تازه می‌شوند؛ آهنگی که بازی کرده‌ای به این زودی‌ها برنمی‌گردد.</li>
+            <li data-fa="<b>سه درجه‌ی سختی:</b> از هر آهنگ ۱۰ ثانیه، ۵ ثانیه یا فقط ۳ ثانیه می‌شنوی. هر دور ۱۰ سؤال دارد و برای هر جواب ۱۵ ثانیه وقت داری و چهار گزینه جلویت است." data-en="<b>Three difficulties:</b> hear 10 seconds, 5 seconds, or just 3 seconds of each song. A round has 10 questions, 15 seconds per answer, and four options to choose from."><b>سه درجه‌ی سختی:</b> از هر آهنگ ۱۰ ثانیه، ۵ ثانیه یا فقط ۳ ثانیه می‌شنوی. هر دور ۱۰ سؤال دارد و برای هر جواب ۱۵ ثانیه وقت داری و چهار گزینه جلویت است.</li>
+            <li data-fa="<b>امتیاز:</b> جواب درست امتیاز دارد، جواب سریع‌تر امتیاز بیشتری، و جواب‌های پیاپی پاداش ریتم (Streak) می‌گیرند؛ شنیدن دوباره‌ی تکه‌ی آهنگ وسط سؤال از امتیازت کم می‌کند." data-en="<b>Scoring:</b> correct answers score, faster answers score more, and streaks of correct answers earn bonuses; replaying the snippet mid-question costs you points."><b>امتیاز:</b> جواب درست امتیاز دارد، جواب سریع‌تر امتیاز بیشتری، و جواب‌های پیاپی پاداش ریتم (Streak) می‌گیرند؛ شنیدن دوباره‌ی تکه‌ی آهنگ وسط سؤال از امتیازت کم می‌کند.</li>
+          </ul>
+          <h3 data-fa="حالت بقا و چالش با دوست" data-en="Survival &amp; challenge a friend">حالت بقا و چالش با دوست</h3>
+          <ul>
+            <li data-fa="<b>بقا (Survival):</b> بدون سقف سؤال، تا وقتی سه اشتباه کنی ادامه بده؛ بهترین رکت ثبت می‌شود و مجموع تلاش فقط یک بار، در پایان بازی، به امتیازت اضافه می‌شود." data-en="<b>Survival:</b> no question cap — keep going until your third mistake. Your best run is kept, and the run’s total is added to your score exactly once, at game over."><b>بقا (Survival):</b> بدون سقف سؤال، تا وقتی سه اشتباه کنی ادامه بده؛ بهترین رکت ثبت می‌شود و مجموع تلاش فقط یک بار، در پایان بازی، به امتیازت اضافه می‌شود.</li>
+            <li data-fa="<b>چالش با دوست:</b> از یک دور بازی یک کد چالش می‌سازی و برای دوستت می‌فرستی؛ او همان سؤال‌ها را با همان ترتیب بازی می‌کند و نتیجه‌تان قابل مقایسه می‌شود." data-en="<b>Challenge a friend:</b> turn a finished round into a challenge code and send it to a friend — they play the exact same questions in the same order, and your results can be compared."><b>چالش با دوست:</b> از یک دور بازی یک کد چالش می‌سازی و برای دوستت می‌فرستی؛ او همان سؤال‌ها را با همان ترتیب بازی می‌کند و نتیجه‌تان قابل مقایسه می‌شود.</li>
+          </ul>
+          <h3 data-fa="طرفداری؟ (Are You a Fan?)" data-en="Are You a Fan?">طرفداری؟ (Are You a Fan?)</h3>
+          <ul>
+            <li data-fa="یک هنرمند انتخاب می‌کنی و سؤال‌ها فقط از کاتالوگ واقعی خودش می‌آیند؛ گزینه‌های غلط هم از آهنگ‌های همان هنرمندند تا بازی واقعاً سخت و منصفانه باشد. تعداد سؤال‌ها به اندازه‌ی واقعی کاتالوگ او بستگی دارد و قبل از شروع می‌بینی چقدر آهنگ دارد." data-en="Pick an artist and every question comes from their real catalogue — even the wrong options are that artist’s own songs, which keeps it genuinely hard and fair. The question count depends on the real size of their catalogue, and you see how many songs they have before you start.">یک هنرمند انتخاب می‌کنی و سؤال‌ها فقط از کاتالوگ واقعی خودش می‌آیند؛ گزینه‌های غلط هم از آهنگ‌های همان هنرمندند تا بازی واقعاً سخت و منصفانه باشد. تعداد سؤال‌ها به اندازه‌ی واقعی کاتالوگ او بستگی دارد و قبل از شروع می‌بینی چقدر آهنگ دارد.</li>
+            <li data-fa="<b>ماراتن «تمام آهنگ‌ها»:</b> برای طرفدارهای جدی؛ کل کاتالوگ هنرمند سؤال می‌شود، پیشرفتت ذخیره می‌شود و می‌توانی وسط کار رها کنی و بعداً دقیقاً از همان‌جا ادامه بدهی." data-en="<b>“All Songs” marathon:</b> for the serious fans — the artist’s entire catalogue becomes questions, your progress is saved, and you can stop midway and resume exactly where you left off."><b>ماراتن «تمام آهنگ‌ها»:</b> برای طرفدارهای جدی؛ کل کاتالوگ هنرمند سؤال می‌شود، پیشرفتت ذخیره می‌شود و می‌توانی وسط کار رها کنی و بعداً دقیقاً از همان‌جا ادامه بدهی.</li>
+            <li data-fa="<b>گواهی طرفداری:</b> در پایان ماراتن یا یک دور خوب، یک تصویر گواهی طرفداری آماده‌ی اشتراک‌گذاری می‌گیری و بهترین نتیجه‌ات برای هر هنرمند جدا نگه داشته می‌شود." data-en="<b>Fan certificate:</b> finish a marathon or a strong round and you get a shareable fan-certificate image; your best result for each artist is kept separately."><b>گواهی طرفداری:</b> در پایان ماراتن یا یک دور خوب، یک تصویر گواهی طرفداری آماده‌ی اشتراک‌گذاری می‌گیری و بهترین نتیجه‌ات برای هر هنرمند جدا نگه داشته می‌شود.</li>
+          </ul>
+          <h3 data-fa="چهار مینی‌گیم" data-en="The four mini-games">چهار مینی‌گیم</h3>
+          <ul>
+            <li data-fa="<b>حدس کاور:</b> کاور آلبوم را ببین و آهنگش را حدس بزن." data-en="<b>Guess the Cover:</b> see an album cover and guess its song."><b>حدس کاور:</b> کاور آلبوم را ببین و آهنگش را حدس بزن.</li>
+            <li data-fa="<b>کدام قدیمی‌تر است؟</b> بین دو آهنگ، آن‌که زودتر منتشر شده را پیدا کن." data-en="<b>Which Is Older?</b> between two songs, find the one released earlier."><b>کدام قدیمی‌تر است؟</b> بین دو آهنگ، آن‌که زودتر منتشر شده را پیدا کن.</li>
+            <li data-fa="<b>متن را کامل کن:</b> ادامه‌ی خط ترانه را از بین گزینه‌ها انتخاب کن؛ متن‌ها واقعی‌اند و فقط وقتی سؤال ساخته می‌شود که متن معتبر آهنگ پیدا شده باشد." data-en="<b>Complete the Lyric:</b> choose how the lyric line continues; the lines are real, and a question is only built when a trustworthy lyric for the song was found."><b>متن را کامل کن:</b> ادامه‌ی خط ترانه را از بین گزینه‌ها انتخاب کن؛ متن‌ها واقعی‌اند و فقط وقتی سؤال ساخته می‌شود که متن معتبر آهنگ پیدا شده باشد.</li>
+            <li data-fa="<b>این متن مال کیست؟</b> یک خط ترانه می‌بینی و باید بگویی مال کدام آهنگ یا هنرمند است." data-en="<b>Whose Lyric Is This?</b> you see a lyric line and name the song or artist it belongs to."><b>این متن مال کیست؟</b> یک خط ترانه می‌بینی و باید بگویی مال کدام آهنگ یا هنرمند است.</li>
+            <li data-fa="هر چهار بازی هم «حالت هنرمند» دارند (فقط یک هنرمند) و هم «حالت بی‌پایان»؛ و اگر برای ساخت دست‌کم چند سؤال معتبر داده کافی نباشد، بازی صادقانه می‌گوید سؤال کافی نیست، به‌جای این‌که سؤال ساختگی بسازد." data-en="All four games have an artist mode (one artist only) and an endless mode — and if there is not enough trustworthy data to build at least a few proper questions, the game honestly says so instead of inventing fake ones.">هر چهار بازی هم «حالت هنرمند» دارند (فقط یک هنرمند) و هم «حالت بی‌پایان»؛ و اگر برای ساخت دست‌کم چند سؤال معتبر داده کافی نباشد، بازی صادقانه می‌گوید سؤال کافی نیست، به‌جای این‌که سؤال ساختگی بسازد.</li>
+          </ul>
+          <h3 data-fa="چالش کامل و امتیازها" data-en="All Challenge &amp; scores">چالش کامل و امتیازها</h3>
+          <ul>
+            <li data-fa="<b>چالش کامل (All Challenge):</b> همه‌ی بازی‌ها پشت سر هم در یک مسیر واحد؛ برای وقتی که می‌خواهی یک‌جا خودت را محک بزنی." data-en="<b>All Challenge:</b> every game back to back in a single run — for when you want to test yourself at everything at once."><b>چالش کامل (All Challenge):</b> همه‌ی بازی‌ها پشت سر هم در یک مسیر واحد؛ برای وقتی که می‌خواهی یک‌جا خودت را محک بزنی.</li>
+            <li data-fa="<b>امتیاز و آمار:</b> مجموع امتیاز همیشگی‌ات روی بنر بازی‌ها می‌نشیند و برای هر بازی هم آمار جداگانه داری. در پایان هر دور، یک کارت نتیجه‌ی تصویری آماده‌ی اشتراک‌گذاری ساخته می‌شود." data-en="<b>Scores &amp; stats:</b> your lifetime total sits on the games banner, and each game keeps its own stats. At the end of every round, a shareable result-card image is generated."><b>امتیاز و آمار:</b> مجموع امتیاز همیشگی‌ات روی بنر بازی‌ها می‌نشیند و برای هر بازی هم آمار جداگانه داری. در پایان هر دور، یک کارت نتیجه‌ی تصویری آماده‌ی اشتراک‌گذاری ساخته می‌شود.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ================= 11 MUSIC MAP ================= -->
+      <section class="doc-sec" id="map">
+        <div class="sec-head rv">
+          <span class="sec-num">11</span>
+          <div>
+            <div class="sec-kicker" data-fa="نقشه‌ی موسیقی" data-en="Music Map">نقشه‌ی موسیقی</div>
+            <h2 data-fa="نقشه‌ی موسیقی؛ موسیقی تو از کجای جهان می‌آید؟" data-en="Music Map — where in the world does your music come from?">نقشه‌ی موسیقی؛ موسیقی تو از کجای جهان می‌آید؟</h2>
+            <p class="sec-lead" data-fa="نقشه‌ی موسیقی یک نقشه‌ی جهان است که روی آن شهرهای هنرمندهای کتابخانه‌ات پین شده‌اند؛ هر پین، جایی است که یکی از خواننده‌هایت از آن‌جا می‌آید. مسیرش: <span class='path'>کتابخانه ← امکانات ← نقشه‌ی موسیقی</span>" data-en="Music Map is a world map pinned with the home cities of the artists in your library — every pin is where one of your singers comes from. Find it at <span class='path'>Library → Features → Music Map</span>.">نقشه‌ی موسیقی یک نقشه‌ی جهان است که روی آن شهرهای هنرمندهای کتابخانه‌ات پین شده‌اند؛ هر پین، جایی است که یکی از خواننده‌هایت از آن‌جا می‌آید. مسیرش: <span class='path'>کتابخانه ← امکانات ← نقشه‌ی موسیقی</span></p>
+          </div>
+        </div>
+        <div class="doc-body">
+          <ul>
+            <li data-fa="<b>گشتن روی نقشه:</b> نقشه را با انگشت جابه‌جا کن و با دو انگشت یا دوبار لمس زوم کن؛ پین‌ها در هر زومی اندازه‌ی ثابت و خوانا می‌مانند." data-en="<b>Moving around:</b> pan the map with your finger and zoom with a pinch or double-tap; pins stay a constant, readable size at every zoom."><b>گشتن روی نقشه:</b> نقشه را با انگشت جابه‌جا کن و با دو انگشت یا دوبار لمس زوم کن؛ پین‌ها در هر زومی اندازه‌ی ثابت و خوانا می‌مانند.</li>
+            <li data-fa="<b>پین‌ها:</b> اندازه‌ی هر پین با تعداد آهنگ‌های آن شهر در کتابخانه‌ات تناسب دارد؛ هرچه آهنگ بیشتر، پین بزرگ‌تر." data-en="<b>Pins:</b> each pin’s size reflects how many songs from that city your library holds — more songs, bigger pin."><b>پین‌ها:</b> اندازه‌ی هر پین با تعداد آهنگ‌های آن شهر در کتابخانه‌ات تناسب دارد؛ هرچه آهنگ بیشتر، پین بزرگ‌تر.</li>
+            <li data-fa="<b>صفحه‌ی هر شهر:</b> روی هر پین بزنی، صفحه‌ی همان شهر باز می‌شود: هنرمندهایش با عکس و آهنگ‌هایشان، آماده‌ی پخش." data-en="<b>City pages:</b> tap a pin to open that city’s page — its artists with photos, and their songs, ready to play."><b>صفحه‌ی هر شهر:</b> روی هر پین بزنی، صفحه‌ی همان شهر باز می‌شود: هنرمندهایش با عکس و آهنگ‌هایشان، آماده‌ی پخش.</li>
+            <li data-fa="<b>شهرهای پرآهنگ:</b> فهرست «شهرهای پرآهنگ» شهرهایت را بر اساس تعداد آهنگ مرتب می‌کند تا سریع به قطب‌های موسیقی خودت برسی." data-en="<b>Top cities:</b> the “cities with most songs” list ranks your cities by song count, so you can jump straight to your own music capitals."><b>شهرهای پرآهنگ:</b> فهرست «شهرهای پرآهنگ» شهرهایت را بر اساس تعداد آهنگ مرتب می‌کند تا سریع به قطب‌های موسیقی خودت برسی.</li>
+            <li data-fa="<b>هنرمندهای ناشناخته:</b> اگر خاستگاه هنرمندی هنوز مشخص نباشد، اپ از سرور می‌پرسد و نتیجه را نگه می‌دارد تا نقشه‌ات به‌مرور کامل‌تر شود؛ این تنها بخش نقشه است که اینترنت می‌خواهد." data-en="<b>Unknown artists:</b> if an artist’s origin is not known yet, the app asks the server and keeps the answer, so your map grows more complete over time; that lookup is the only part of the map that needs internet."><b>هنرمندهای ناشناخته:</b> اگر خاستگاه هنرمندی هنوز مشخص نباشد، اپ از سرور می‌پرسد و نتیجه را نگه می‌دارد تا نقشه‌ات به‌مرور کامل‌تر شود؛ این تنها بخش نقشه است که اینترنت می‌خواهد.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ================= 12 PLAYLISTS ================= -->
+      <section class="doc-sec" id="playlists">
+        <div class="sec-head rv">
+          <span class="sec-num">12</span>
+          <div>
+            <div class="sec-kicker" data-fa="پلی‌لیست‌ها" data-en="Playlists">پلی‌لیست‌ها</div>
+            <h2 data-fa="پلی‌لیست‌ها؛ ساخته‌ی دست تو، یا ساخته‌ی حال‌وهوایت" data-en="Playlists — built by hand, or built from a mood">پلی‌لیست‌ها؛ ساخته‌ی دست تو، یا ساخته‌ی حال‌وهوایت</h2>
+            <p class="sec-lead" data-fa="پلی‌لیست‌های LE MUSIC همه روی خود گوشی ذخیره می‌شوند. می‌توانی دانه‌دانه بسازی‌شان، یا فقط حال‌وهوایت را با کلمه بگویی و بقیه‌اش را بسپاری به اپ." data-en="LE MUSIC playlists are all stored on your phone. Build them track by track — or just describe a mood in words and let the app do the rest.">پلی‌لیست‌های LE MUSIC همه روی خود گوشی ذخیره می‌شوند. می‌توانی دانه‌دانه بسازی‌شان، یا فقط حال‌وهوایت را با کلمه بگویی و بقیه‌اش را بسپاری به اپ.</p>
+          </div>
+        </div>
+        <div class="doc-body">
+          <h3 data-fa="پلی‌لیست‌های خودت" data-en="Your own playlists">پلی‌لیست‌های خودت</h3>
+          <ul>
+            <li data-fa="از نمای پلی‌لیست‌ها در کتابخانه یک پلی‌لیست تازه بساز، اسم بگذار و از منوی هر آهنگ (نگه‌داشتن انگشت) آن را اضافه کن؛ ویرایش، مرتب‌کردن و حذف آهنگ‌ها هم از صفحه‌ی خود پلی‌لیست انجام می‌شود." data-en="Create a playlist from the Playlists view in Library, name it, and add songs from any song’s long-press menu; editing, reordering and removing tracks all happen on the playlist’s own page.">از نمای پلی‌لیست‌ها در کتابخانه یک پلی‌لیست تازه بساز، اسم بگذار و از منوی هر آهنگ (نگه‌داشتن انگشت) آن را اضافه کن؛ ویرایش، مرتب‌کردن و حذف آهنگ‌ها هم از صفحه‌ی خود پلی‌لیست انجام می‌شود.</li>
+            <li data-fa="<b>کاور پلی‌لیست:</b> هر پلی‌لیست خودکار یک کاور کلاژی از کاور آهنگ‌های داخلش می‌گیرد. اگر دوستش نداشتی، از «تغییر کاور» یکی از گرادیان‌های آماده را انتخاب کن." data-en="<b>Playlist covers:</b> every playlist automatically gets a collage cover made from its member songs’ artwork. Prefer something else? Use “Change cover” and pick one of the gradient presets."><b>کاور پلی‌لیست:</b> هر پلی‌لیست خودکار یک کاور کلاژی از کاور آهنگ‌های داخلش می‌گیرد. اگر دوستش نداشتی، از «تغییر کاور» یکی از گرادیان‌های آماده را انتخاب کن.</li>
+          </ul>
+          <h3 data-fa="پلی‌لیست هوشمندِ حال‌وهوا (Mood Playlist)" data-en="Smart mood playlists">پلی‌لیست هوشمندِ حال‌وهوا (Mood Playlist)</h3>
+          <ul>
+            <li data-fa="حال‌وهوایت را با کلمه بنویس — مثلاً «آرام و غمگین برای شب» — و هوش مصنوعی کل کتابخانه‌ات را می‌گردد و از آهنگ‌های خودت یک پلی‌لیست هم‌حال می‌سازد." data-en="Describe your mood in words — “calm and sad, for the night”, say — and AI scans your entire library and builds a matching playlist out of your own songs.">حال‌وهوایت را با کلمه بنویس — مثلاً «آرام و غمگین برای شب» — و هوش مصنوعی کل کتابخانه‌ات را می‌گردد و از آهنگ‌های خودت یک پلی‌لیست هم‌حال می‌سازد.</li>
+            <li data-fa="چون کل کتابخانه بررسی می‌شود، نتیجه فقط چند آهنگ معروف تکراری نیست؛ آهنگ‌های کمترشنیده‌شده‌ی خودت هم شانس حضور دارند. ساخت این پلی‌لیست اینترنت می‌خواهد، ولی پلی‌لیست ساخته‌شده مثل بقیه روی گوشی می‌ماند و آفلاین پخش می‌شود." data-en="Because the whole library is scanned, the result is not just the same few famous tracks — your lesser-heard songs get their chance too. Building one needs internet, but the finished playlist lives on your phone like any other and plays offline.">چون کل کتابخانه بررسی می‌شود، نتیجه فقط چند آهنگ معروف تکراری نیست؛ آهنگ‌های کمترشنیده‌شده‌ی خودت هم شانس حضور دارند. ساخت این پلی‌لیست اینترنت می‌خواهد، ولی پلی‌لیست ساخته‌شده مثل بقیه روی گوشی می‌ماند و آفلاین پخش می‌شود.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ================= 13 ARTISTS ================= -->
+      <section class="doc-sec" id="artists">
+        <div class="sec-head rv">
+          <span class="sec-num">13</span>
+          <div>
+            <div class="sec-kicker" data-fa="هنرمندها" data-en="Artists">هنرمندها</div>
+            <h2 data-fa="صفحه‌ی هنرمند و دنبال کردن" data-en="Artist pages &amp; following">صفحه‌ی هنرمند و دنبال کردن</h2>
+            <p class="sec-lead" data-fa="هر هنرمند در اپ صفحه‌ی خودش را دارد: عکس، همه‌ی آهنگ‌هایش در کتابخانه‌ی تو، و چند ابزار برای این‌که از کارهایش عقب نمانی." data-en="Every artist has their own page in the app: a photo, all of their songs in your library, and a few tools so you never fall behind on their work.">هر هنرمند در اپ صفحه‌ی خودش را دارد: عکس، همه‌ی آهنگ‌هایش در کتابخانه‌ی تو، و چند ابزار برای این‌که از کارهایش عقب نمانی.</p>
+          </div>
+        </div>
+        <div class="doc-body">
+          <ul>
+            <li data-fa="<b>صفحه‌ی هنرمند:</b> عکس هنرمند (از اینترنت)، فهرست کامل آهنگ‌هایش روی گوشی تو، و شروع رادیوی هنرمند از همان‌جا." data-en="<b>Artist page:</b> the artist’s photo (fetched online), the full list of their songs on your phone, and artist radio starting right from there."><b>صفحه‌ی هنرمند:</b> عکس هنرمند (از اینترنت)، فهرست کامل آهنگ‌هایش روی گوشی تو، و شروع رادیوی هنرمند از همان‌جا.</li>
+            <li data-fa="<b>دنبال کردن (زنگوله):</b> زنگوله‌ی صفحه‌ی هنرمند را بزنی، دنبالش می‌کنی. از آن به بعد انتشارهای تازه‌اش — آلبوم و تک‌آهنگ‌های حدود چهار ماه اخیر — در قفسه‌ی مخصوص خانه ظاهر می‌شوند." data-en="<b>Following (the bell):</b> tap the bell on an artist page to follow them. From then on, their new releases — albums and singles from roughly the last four months — show up in the dedicated shelf on Home."><b>دنبال کردن (زنگوله):</b> زنگوله‌ی صفحه‌ی هنرمند را بزنی، دنبالش می‌کنی. از آن به بعد انتشارهای تازه‌اش — آلبوم و تک‌آهنگ‌های حدود چهار ماه اخیر — در قفسه‌ی مخصوص خانه ظاهر می‌شوند.</li>
+            <li data-fa="<b>بخش دنبال‌شده‌ها در کتابخانه:</b> همه‌ی هنرمندهای دنبال‌شده‌ات در کتابخانه یک ریل جدا دارند، با عکس گرد و نشان زنگوله‌ی طلایی — حتی آن‌هایی که هنوز هیچ آهنگی ازشان روی گوشی‌ات نیست." data-en="<b>Followed section in Library:</b> all your followed artists get their own rail in Library, with round photos and a gold bell badge — including artists you have no songs from yet."><b>بخش دنبال‌شده‌ها در کتابخانه:</b> همه‌ی هنرمندهای دنبال‌شده‌ات در کتابخانه یک ریل جدا دارند، با عکس گرد و نشان زنگوله‌ی طلایی — حتی آن‌هایی که هنوز هیچ آهنگی ازشان روی گوشی‌ات نیست.</li>
+            <li data-fa="<b>دکمه‌ی جست‌وجوی کنسرت:</b> روی صفحه‌ی هنرمند دکمه‌ی «جست‌وجوی کنسرت» هست که یک جست‌وجوی وب برای کنسرت‌های او باز می‌کند. خود اپ فهرست کنسرت نشان نمی‌دهد و هیچ تاریخ کنسرتی را از خودش نمی‌سازد؛ نتیجه، همان جست‌وجوی واقعی وب است." data-en="<b>Concert search button:</b> the artist page has a “Search concerts” button that opens a web search for that artist’s concerts. The app does not list concerts itself and never invents a concert date — what you get is the real web search."><b>دکمه‌ی جست‌وجوی کنسرت:</b> روی صفحه‌ی هنرمند دکمه‌ی «جست‌وجوی کنسرت» هست که یک جست‌وجوی وب برای کنسرت‌های او باز می‌کند. خود اپ فهرست کنسرت نشان نمی‌دهد و هیچ تاریخ کنسرتی را از خودش نمی‌سازد؛ نتیجه، همان جست‌وجوی واقعی وب است.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ================= 14 RECAP & MUSIC DNA ================= -->
+      <section class="doc-sec" id="recap">
+        <div class="sec-head rv">
+          <span class="sec-num">14</span>
+          <div>
+            <div class="sec-kicker" data-fa="آمار و سلیقه" data-en="Stats &amp; taste">آمار و سلیقه</div>
+            <h2 data-fa="ری‌کپ و Music DNA؛ آینه‌ی شنیدن تو" data-en="Recap &amp; Music DNA — a mirror of your listening">ری‌کپ و Music DNA؛ آینه‌ی شنیدن تو</h2>
+            <p class="sec-lead" data-fa="اپ بی‌سروصدا آمار شنیدنت را نگه می‌دارد و در دو قالب برش می‌گرداند: «ری‌کپ» برای مرور دوره‌ای، و «Music DNA» برای پروفایل سلیقه‌ات. هر دو از <span class='path'>کتابخانه ← امکانات</span> باز می‌شوند." data-en="The app quietly keeps your listening stats and hands them back in two forms: Recap, for looking back over a period, and Music DNA, your taste profile. Both open from <span class='path'>Library → Features</span>.">اپ بی‌سروصدا آمار شنیدنت را نگه می‌دارد و در دو قالب برش می‌گرداند: «ری‌کپ» برای مرور دوره‌ای، و «Music DNA» برای پروفایل سلیقه‌ات. هر دو از <span class='path'>کتابخانه ← امکانات</span> باز می‌شوند.</p>
+          </div>
+        </div>
+        <div class="doc-body">
+          <h3 data-fa="ری‌کپ (Recap)" data-en="Recap">ری‌کپ (Recap)</h3>
+          <ul>
+            <li data-fa="<b>ری‌کپ ماهانه:</b> در روزهای اول هر ماه، ری‌کپ ماه قبلت آماده است: چقدر شنیدی، چه آهنگ‌ها و هنرمندهایی در صدر بودند و الگوی شنیدنت چه بود." data-en="<b>Monthly recap:</b> in the first days of each month, last month’s recap is ready — how much you listened, which songs and artists topped it, and how your listening was shaped."><b>ری‌کپ ماهانه:</b> در روزهای اول هر ماه، ری‌کپ ماه قبلت آماده است: چقدر شنیدی، چه آهنگ‌ها و هنرمندهایی در صدر بودند و الگوی شنیدنت چه بود.</li>
+            <li data-fa="<b>ری‌کپ سال و همه‌ی دوران:</b> همان مرور را برای کل سال یا تمام مدت استفاده‌ات از اپ هم می‌بینی." data-en="<b>Year &amp; all-time recaps:</b> the same look-back exists for the whole year, or for your entire time with the app."><b>ری‌کپ سال و همه‌ی دوران:</b> همان مرور را برای کل سال یا تمام مدت استفاده‌ات از اپ هم می‌بینی.</li>
+            <li data-fa="<b>کارت اشتراک‌گذاری:</b> از ری‌کپت یک کارت تصویری آماده‌ی فرستادن ساخته می‌شود." data-en="<b>Share card:</b> your recap becomes an image card, ready to send."><b>کارت اشتراک‌گذاری:</b> از ری‌کپت یک کارت تصویری آماده‌ی فرستادن ساخته می‌شود.</li>
+          </ul>
+          <h3 data-fa="Music DNA (پروفایل سلیقه)" data-en="Music DNA (Taste Profile)">Music DNA (پروفایل سلیقه)</h3>
+          <ul>
+            <li data-fa="<b>سهم منطقه‌ها:</b> شنیدنت بین صحنه‌های موسیقی — ترکی، فارسی و جهانی — چطور تقسیم شده است." data-en="<b>Regional shares:</b> how your listening splits across music scenes — Turkish, Persian and World."><b>سهم منطقه‌ها:</b> شنیدنت بین صحنه‌های موسیقی — ترکی، فارسی و جهانی — چطور تقسیم شده است.</li>
+            <li data-fa="<b>ساعت شنیدن:</b> در چه ساعت‌هایی از روز بیشتر گوش می‌دهی و الگوهای پررنگ سلیقه‌ات چیست." data-en="<b>Listening clock:</b> which hours of the day you listen most, and the strongest patterns in your taste."><b>ساعت شنیدن:</b> در چه ساعت‌هایی از روز بیشتر گوش می‌دهی و الگوهای پررنگ سلیقه‌ات چیست.</li>
+            <li data-fa="برای Music DNA هم کارت اشتراک‌گذاری ساخته می‌شود." data-en="Music DNA gets its own share card, too.">برای Music DNA هم کارت اشتراک‌گذاری ساخته می‌شود.</li>
+          </ul>
+          <div class="tip"><b data-fa="صادقانه بگوییم:" data-en="Honestly:">صادقانه بگوییم:</b><p data-fa="شمارش ری‌کپ از وقتی شروع می‌شود که این قابلیت در اپ هست؛ شنیدن‌های قبل از آن به عقب برگردانده نمی‌شوند، چون داده‌ای ازشان ثبت نشده بود. هرچه بیشتر با اپ گوش بدهی، ری‌کپ‌هایت کامل‌تر می‌شوند." data-en="Recap counting starts from when the feature exists in the app — earlier listening is not backfilled, because no data was recorded for it. The more you listen with the app, the richer your recaps become.">شمارش ری‌کپ از وقتی شروع می‌شود که این قابلیت در اپ هست؛ شنیدن‌های قبل از آن به عقب برگردانده نمی‌شوند، چون داده‌ای ازشان ثبت نشده بود. هرچه بیشتر با اپ گوش بدهی، ری‌کپ‌هایت کامل‌تر می‌شوند.</p></div>
+        </div>
+      </section>
+
+      <!-- ================= 15 APPEARANCE & BE SONG ================= -->
+      <section class="doc-sec" id="appearance">
+        <div class="sec-head rv">
+          <span class="sec-num">15</span>
+          <div>
+            <div class="sec-kicker" data-fa="ظاهر" data-en="Appearance">ظاهر</div>
+            <h2 data-fa="ظاهر و Be Song؛ اپی که با آهنگت زندگی می‌کند" data-en="Appearance &amp; Be Song — an app that lives with your song">ظاهر و Be Song؛ اپی که با آهنگت زندگی می‌کند</h2>
+            <p class="sec-lead" data-fa="ظاهر پیش‌فرض اپ یک شیشه‌ی تیره‌ی رنگ‌گرفته از کاور آهنگ‌هاست؛ ولی ستاره‌ی این بخش Be Song است — تمی که کل اپ را به خود آهنگ تبدیل می‌کند." data-en="The app’s default look is dark glass tinted by your songs’ artwork — but the star of this section is Be Song, the theme that turns the whole app into the song itself.">ظاهر پیش‌فرض اپ یک شیشه‌ی تیره‌ی رنگ‌گرفته از کاور آهنگ‌هاست؛ ولی ستاره‌ی این بخش Be Song است — تمی که کل اپ را به خود آهنگ تبدیل می‌کند.</p>
+          </div>
+        </div>
+        <div class="doc-body">
+          <ul>
+            <li data-fa="<b>Be Song:</b> وقتی روشن است، کل اپ رنگ و حال‌وهوای آهنگ در حال پخش را می‌گیرد و پس‌زمینه‌اش یک هاله‌ی نور زنده و متحرک (Aurora) می‌شود که با هر آهنگ عوض می‌شود. هر آهنگ، یک فضای تازه — و وقتی آهنگ عوض شود، اپ هم همراهش عوض می‌شود." data-en="<b>Be Song:</b> when it is on, the entire app takes the playing song’s colours and mood, and its background becomes a living, moving aurora that changes with every track. Every song, a new atmosphere — change the song and the app changes with it."><b>Be Song:</b> وقتی روشن است، کل اپ رنگ و حال‌وهوای آهنگ در حال پخش را می‌گیرد و پس‌زمینه‌اش یک هاله‌ی نور زنده و متحرک (Aurora) می‌شود که با هر آهنگ عوض می‌شود. هر آهنگ، یک فضای تازه — و وقتی آهنگ عوض شود، اپ هم همراهش عوض می‌شود.</li>
+            <li data-fa="<b>شیشه‌ی رنگی (Glass):</b> حتی بدون Be Song هم سطوح اپ از کاور آهنگ در حال پخش رنگ می‌گیرند و ظاهر شیشه‌ای تیره‌اش ثابت و شیک می‌ماند." data-en="<b>Tinted glass:</b> even without Be Song, the app’s surfaces are tinted from the playing song’s artwork, over a steady, elegant dark glass."><b>شیشه‌ی رنگی (Glass):</b> حتی بدون Be Song هم سطوح اپ از کاور آهنگ در حال پخش رنگ می‌گیرند و ظاهر شیشه‌ای تیره‌اش ثابت و شیک می‌ماند.</li>
+            <li data-fa="<b>مشکی خالص (AMOLED):</b> گزینه‌ی مشکی خالص برای صفحه‌های AMOLED؛ پس‌زمینه واقعاً مشکی می‌شود — هم زیباتر است، هم مصرف باتری کمتر." data-en="<b>Pure black (AMOLED):</b> a true-black option for AMOLED screens — the background goes genuinely black, which looks sharper and sips battery."><b>مشکی خالص (AMOLED):</b> گزینه‌ی مشکی خالص برای صفحه‌های AMOLED؛ پس‌زمینه واقعاً مشکی می‌شود — هم زیباتر است، هم مصرف باتری کمتر.</li>
+            <li data-fa="<b>فونت فارسی:</b> وقتی زبان اپ فارسی است، متن‌ها با فونت وزیرمتن نمایش داده می‌شوند تا فارسی تمیز و خوانا بماند." data-en="<b>Persian typography:</b> when the app language is Persian, text is rendered in Vazirmatn, so Persian stays clean and readable."><b>فونت فارسی:</b> وقتی زبان اپ فارسی است، متن‌ها با فونت وزیرمتن نمایش داده می‌شوند تا فارسی تمیز و خوانا بماند.</li>
+          </ul>
+          <p data-fa="همه‌ی این گزینه‌ها در تنظیمات اپ‌اند و هر کدام را جدا می‌توانی روشن یا خاموش کنی (بخش ۱۹)." data-en="All of these live in the app’s Settings, each switchable on its own (section 19).">همه‌ی این گزینه‌ها در تنظیمات اپ‌اند و هر کدام را جدا می‌توانی روشن یا خاموش کنی (بخش ۱۹).</p>
+        </div>
+      </section>
+
+      <!-- ================= 16 SOUND & EQUALIZER ================= -->
+      <section class="doc-sec" id="sound">
+        <div class="sec-head rv">
+          <span class="sec-num">16</span>
+          <div>
+            <div class="sec-kicker" data-fa="صدا" data-en="Sound">صدا</div>
+            <h2 data-fa="اکولایزر واقعی؛ صدا را به سلیقه‌ات کوک کن" data-en="A real equalizer — tune the sound to your taste">اکولایزر واقعی؛ صدا را به سلیقه‌ات کوک کن</h2>
+            <p class="sec-lead" data-fa="اکولایزر LE MUSIC یک اسباب‌بازی نمایشی نیست؛ یک اکولایزر چندبانده‌ی واقعی است که مستقیم روی موتور پخش اپ کار می‌کند و صدای خروجی را همان لحظه تغییر می‌دهد." data-en="LE MUSIC’s equalizer is no decorative toy — it is a real multi-band EQ wired straight into the player engine, changing the sound you hear in real time.">اکولایزر LE MUSIC یک اسباب‌بازی نمایشی نیست؛ یک اکولایزر چندبانده‌ی واقعی است که مستقیم روی موتور پخش اپ کار می‌کند و صدای خروجی را همان لحظه تغییر می‌دهد.</p>
+          </div>
+        </div>
+        <div class="doc-body">
+          <ul>
+            <li data-fa="<b>باندها:</b> هر باند فرکانسی را جدا بالا و پایین ببر؛ بیس را سنگین‌تر کن، صدای خواننده را جلو بیاور، یا تیزی صدا را بگیر." data-en="<b>Bands:</b> raise or lower each frequency band on its own — heavier bass, vocals brought forward, or harshness taken off the top."><b>باندها:</b> هر باند فرکانسی را جدا بالا و پایین ببر؛ بیس را سنگین‌تر کن، صدای خواننده را جلو بیاور، یا تیزی صدا را بگیر.</li>
+            <li data-fa="<b>پریست‌های آماده:</b> برای حال‌وهواهای مختلف پریست آماده هست تا با یک لمس صدای مناسب را بگیری." data-en="<b>Ready presets:</b> presets for different moods are built in, so the right sound is one tap away."><b>پریست‌های آماده:</b> برای حال‌وهواهای مختلف پریست آماده هست تا با یک لمس صدای مناسب را بگیری.</li>
+            <li data-fa="<b>پریست سفارشی:</b> تنظیم خودت را به‌عنوان پریست ذخیره کن و هر وقت خواستی برگردانش؛ اکولایزر از صفحه‌ی «در حال پخش» با یک لمس باز می‌شود." data-en="<b>Custom presets:</b> save your own tuning as a preset and recall it any time; the EQ opens with one tap from the Now Playing screen."><b>پریست سفارشی:</b> تنظیم خودت را به‌عنوان پریست ذخیره کن و هر وقت خواستی برگردانش؛ اکولایزر از صفحه‌ی «در حال پخش» با یک لمس باز می‌شود.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ================= 17 TELEGRAM BOT ================= -->
+      <section class="doc-sec" id="bot">
+        <div class="sec-head rv">
+          <span class="sec-num">17</span>
+          <div>
+            <div class="sec-kicker" data-fa="اختیاری" data-en="Optional">اختیاری</div>
+            <h2 data-fa="بات تلگرام؛ وقتی آهنگی را نداری" data-en="The Telegram bot — for songs you do not have">بات تلگرام؛ وقتی آهنگی را نداری</h2>
+            <p class="sec-lead" data-fa="اگر آهنگی روی گوشی‌ات نیست، می‌توانی از بات LE MUSIC در تلگرام (<span class='path'>@Lemusicsbot</span>) درخواستش کنی. این بخش کاملاً اختیاری است — اپ بدون تلگرام هم از اول تا آخر کار می‌کند و هیچ حسابی نمی‌خواهد." data-en="If a song is not on your phone, you can request it from the LE MUSIC bot on Telegram (<span class='path'>@Lemusicsbot</span>). This part is entirely optional — the app works end to end without Telegram and never requires an account.">اگر آهنگی روی گوشی‌ات نیست، می‌توانی از بات LE MUSIC در تلگرام (<span class='path'>@Lemusicsbot</span>) درخواستش کنی. این بخش کاملاً اختیاری است — اپ بدون تلگرام هم از اول تا آخر کار می‌کند و هیچ حسابی نمی‌خواهد.</p>
+          </div>
+        </div>
+        <div class="doc-body">
+          <ul>
+            <li data-fa="<b>اتصال:</b> از داخل اپ، اتصال تلگرام را شروع می‌کنی؛ بات یک کد تأیید می‌دهد و با تأییدش در تلگرام، اپ و بات به هم وصل می‌شوند." data-en="<b>Connecting:</b> start the Telegram connection inside the app; the bot issues a confirmation code, and once you approve it in Telegram, app and bot are linked."><b>اتصال:</b> از داخل اپ، اتصال تلگرام را شروع می‌کنی؛ بات یک کد تأیید می‌دهد و با تأییدش در تلگرام، اپ و بات به هم وصل می‌شوند.</li>
+            <li data-fa="<b>درخواست آهنگ:</b> در بات، اسم آهنگ و خواننده (یا تکه‌ای از متنش) را می‌فرستی و درخواستت ثبت می‌شود." data-en="<b>Requesting a song:</b> in the bot, send a song name and artist (or a snippet of its lyrics) and your request is registered."><b>درخواست آهنگ:</b> در بات، اسم آهنگ و خواننده (یا تکه‌ای از متنش) را می‌فرستی و درخواستت ثبت می‌شود.</li>
+            <li data-fa="<b>کتابخانه‌ی بات در اپ:</b> آهنگ‌هایی که تحویل می‌گیری در بخش کتابخانه‌ی باتِ داخل اپ ظاهر می‌شوند؛ می‌توانی همان‌جا پخش و استریمشان کنی، برایشان پلی‌لیست بسازی و علاقه‌مندی مشخص کنی." data-en="<b>Bot library in the app:</b> delivered songs appear in the app’s bot library — stream and play them right there, build playlists from them and mark favourites."><b>کتابخانه‌ی بات در اپ:</b> آهنگ‌هایی که تحویل می‌گیری در بخش کتابخانه‌ی باتِ داخل اپ ظاهر می‌شوند؛ می‌توانی همان‌جا پخش و استریمشان کنی، برایشان پلی‌لیست بسازی و علاقه‌مندی مشخص کنی.</li>
+            <li data-fa="<b>بازفرستادن به چت:</b> هر آهنگ کتابخانه‌ی بات را می‌توانی دوباره به چت تلگرامت بفرستی تا فایلش را دم دست داشته باشی." data-en="<b>Resend to chat:</b> any bot-library song can be sent back to your Telegram chat, so you have the file at hand."><b>بازفرستادن به چت:</b> هر آهنگ کتابخانه‌ی بات را می‌توانی دوباره به چت تلگرامت بفرستی تا فایلش را دم دست داشته باشی.</li>
+            <li data-fa="<b>آهنگ روز:</b> بات هر روز یک «آهنگ روز» هم می‌فرستد؛ یک پیشنهاد روزانه برای شنیدن چیزی تازه." data-en="<b>Song of the day:</b> the bot also sends a daily “Song of the day” — one fresh pick to listen to each day."><b>آهنگ روز:</b> بات هر روز یک «آهنگ روز» هم می‌فرستد؛ یک پیشنهاد روزانه برای شنیدن چیزی تازه.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ================= 18 EDITING & FIXING ================= -->
+      <section class="doc-sec" id="editing">
+        <div class="sec-head rv">
+          <span class="sec-num">18</span>
+          <div>
+            <div class="sec-kicker" data-fa="نگهداری کتابخانه" data-en="Library care">نگهداری کتابخانه</div>
+            <h2 data-fa="ویرایش و تعمیر آهنگ‌ها" data-en="Editing &amp; fixing songs">ویرایش و تعمیر آهنگ‌ها</h2>
+            <p class="sec-lead" data-fa="گاهی فایل‌های قدیمی برچسب (تگ) خراب یا ناقص دارند. LE MUSIC هم خودش بخشی از خرابی‌ها را ترمیم می‌کند، هم ابزار درست‌کردن دستی را بهت می‌دهد." data-en="Older files sometimes carry broken or incomplete tags. LE MUSIC repairs part of that damage by itself — and gives you the tools to fix the rest by hand.">گاهی فایل‌های قدیمی برچسب (تگ) خراب یا ناقص دارند. LE MUSIC هم خودش بخشی از خرابی‌ها را ترمیم می‌کند، هم ابزار درست‌کردن دستی را بهت می‌دهد.</p>
+          </div>
+        </div>
+        <div class="doc-body">
+          <ul>
+            <li data-fa="<b>ویرایش مشخصات:</b> از منوی هر آهنگ (نگه‌داشتن انگشت) می‌توانی عنوان و نام هنرمندش را داخل خود اپ ویرایش و ذخیره کنی؛ اسم درست، در جست‌وجو، بازی‌ها و نقشه هم درست دیده می‌شود." data-en="<b>Edit metadata:</b> from any song’s long-press menu you can edit and save its title and artist inside the app — the corrected name then shows up correctly in search, games and the map, too."><b>ویرایش مشخصات:</b> از منوی هر آهنگ (نگه‌داشتن انگشت) می‌توانی عنوان و نام هنرمندش را داخل خود اپ ویرایش و ذخیره کنی؛ اسم درست، در جست‌وجو، بازی‌ها و نقشه هم درست دیده می‌شود.</li>
+            <li data-fa="<b>تعمیر خودکار حروف به‌هم‌ریخته:</b> عنوان‌هایی که به‌خاطر خرابی انکودینگ تگ فایل به شکل حروف عجیب و ناخوانا درآمده‌اند (موجیباکه)، تا جای ممکن خودکار تشخیص و به متن درست برگردانده می‌شوند." data-en="<b>Automatic mojibake repair:</b> titles that turned into strange, unreadable characters because of a broken tag encoding (mojibake) are detected and restored to the correct text wherever possible."><b>تعمیر خودکار حروف به‌هم‌ریخته:</b> عنوان‌هایی که به‌خاطر خرابی انکودینگ تگ فایل به شکل حروف عجیب و ناخوانا درآمده‌اند (موجیباکه)، تا جای ممکن خودکار تشخیص و به متن درست برگردانده می‌شوند.</li>
+            <li data-fa="اگر عنوانی آن‌قدر خراب بود که تعمیر خودکار کامل نشد، راه نجات همان ویرایش دستی بالاست: عنوان و هنرمند درست را بنویس و ذخیره کن." data-en="If a title is too damaged for automatic repair to fully fix, the manual edit above is the way out: type the correct title and artist, and save.">اگر عنوانی آن‌قدر خراب بود که تعمیر خودکار کامل نشد، راه نجات همان ویرایش دستی بالاست: عنوان و هنرمند درست را بنویس و ذخیره کن.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ================= 19 SETTINGS ================= -->
+      <section class="doc-sec" id="settings">
+        <div class="sec-head rv">
+          <span class="sec-num">19</span>
+          <div>
+            <div class="sec-kicker" data-fa="تنظیمات" data-en="Settings">تنظیمات</div>
+            <h2 data-fa="راهنمای تنظیمات؛ همه‌ی کلیدها، یک‌جا" data-en="Settings reference — every switch, in one list">راهنمای تنظیمات؛ همه‌ی کلیدها، یک‌جا</h2>
+            <p class="sec-lead" data-fa="تنظیمات اپ کوتاه و سرراست است. این فهرست، مهم‌ترین گزینه‌ها و کاری که هر کدام می‌کنند را یک‌جا جمع کرده است." data-en="The app’s settings are short and straightforward. This list gathers the key options and what each one does, all in one place.">تنظیمات اپ کوتاه و سرراست است. این فهرست، مهم‌ترین گزینه‌ها و کاری که هر کدام می‌کنند را یک‌جا جمع کرده است.</p>
+          </div>
+        </div>
+        <div class="doc-body">
+          <div class="kv">
+            <div class="row"><span class="k" data-fa="زبان اپ" data-en="App language">زبان اپ</span><span class="v" data-fa="فارسی یا انگلیسی؛ با فارسی، فونت وزیرمتن فعال می‌شود." data-en="Persian or English; Persian also enables the Vazirmatn font.">فارسی یا انگلیسی؛ با فارسی، فونت وزیرمتن فعال می‌شود.</span></div>
+            <div class="row"><span class="k" data-fa="زبان مقصد ترجمه" data-en="Lyrics translation target">زبان مقصد ترجمه</span><span class="v" data-fa="فارسی (پیش‌فرض) یا انگلیسی؛ انتخابت ذخیره می‌شود و ربطی به زبان اپ ندارد." data-en="Persian (default) or English; your choice is remembered and is independent of the app language.">فارسی (پیش‌فرض) یا انگلیسی؛ انتخابت ذخیره می‌شود و ربطی به زبان اپ ندارد.</span></div>
+            <div class="row"><span class="k" data-fa="Be Song" data-en="Be Song">Be Song</span><span class="v" data-fa="روشن: کل اپ رنگ و هاله‌ی زنده‌ی آهنگ در حال پخش را می‌گیرد (بخش ۱۵)." data-en="On: the whole app takes the playing song’s colours and living aurora (section 15).">روشن: کل اپ رنگ و هاله‌ی زنده‌ی آهنگ در حال پخش را می‌گیرد (بخش ۱۵).</span></div>
+            <div class="row"><span class="k" data-fa="مشکی خالص (AMOLED)" data-en="Pure black (AMOLED)">مشکی خالص (AMOLED)</span><span class="v" data-fa="پس‌زمینه‌ی واقعاً مشکی برای صفحه‌های AMOLED." data-en="A truly black background for AMOLED screens.">پس‌زمینه‌ی واقعاً مشکی برای صفحه‌های AMOLED.</span></div>
+            <div class="row"><span class="k" data-fa="کراس‌فید" data-en="Crossfade">کراس‌فید</span><span class="v" data-fa="محو شدن انتهای هر آهنگ در ابتدای آهنگ بعدی (بخش ۶)." data-en="Fades the end of each track into the next one (section 6).">محو شدن انتهای هر آهنگ در ابتدای آهنگ بعدی (بخش ۶).</span></div>
+            <div class="row"><span class="k" data-fa="اتصال تلگرام" data-en="Telegram connection">اتصال تلگرام</span><span class="v" data-fa="وصل کردن اپ به بات @Lemusicsbot برای کتابخانه‌ی بات (بخش ۱۷)؛ کاملاً اختیاری." data-en="Links the app to the @Lemusicsbot bot library (section 17); entirely optional.">وصل کردن اپ به بات @Lemusicsbot برای کتابخانه‌ی بات (بخش ۱۷)؛ کاملاً اختیاری.</span></div>
+            <div class="row"><span class="k" data-fa="ارسال گزارش پخش" data-en="Send playback report">ارسال گزارش پخش</span><span class="v" data-fa="اگر جایی پخش به مشکل خورد، گزارش پخش را از همین‌جا می‌توانی به اشتراک بگذاری تا عیب‌یابی آسان شود." data-en="If playback ever misbehaves, share the playback report from here to make troubleshooting easy.">اگر جایی پخش به مشکل خورد، گزارش پخش را از همین‌جا می‌توانی به اشتراک بگذاری تا عیب‌یابی آسان شود.</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 20 FAQ ================= -->
+      <section class="doc-sec" id="faq">
+        <div class="sec-head rv">
+          <span class="sec-num">20</span>
+          <div>
+            <div class="sec-kicker" data-fa="پرسش‌ها و رفع اشکال" data-en="FAQ &amp; troubleshooting">پرسش‌ها و رفع اشکال</div>
+            <h2 data-fa="اگر جایی گیر کردی" data-en="If something gets stuck">اگر جایی گیر کردی</h2>
+            <p class="sec-lead" data-fa="رایج‌ترین سؤال‌ها و گیرهای ممکن، با راه‌حل هر کدام." data-en="The most common questions and hiccups — with the fix for each.">رایج‌ترین سؤال‌ها و گیرهای ممکن، با راه‌حل هر کدام.</p>
+          </div>
+        </div>
+        <div class="doc-body">
+          <div class="faq">
+            <details>
+              <summary><span data-fa="بدون اینترنت چه چیزهایی کار نمی‌کند؟" data-en="What stops working without internet?">بدون اینترنت چه چیزهایی کار نمی‌کند؟</span><span class="pm">+</span></summary>
+              <div class="a" data-fa="فقط چیزهایی که باید از بیرون بیایند: متن ترانه و ترجمه و معنی‌ها، عکس هنرمندها، چارت‌ها و انتشارهای تازه، ساخت پلی‌لیست هوشمند و کتابخانه‌ی بات. پخش آهنگ‌های خودت، پلی‌لیست‌ها، اکولایزر، کلمات ذخیره‌شده و بازی‌های آفلاینِ کتابخانه‌ات همیشه کار می‌کنند." data-en="Only the things that have to come from outside: lyrics, translations and meanings, artist photos, charts and new releases, smart playlist building, and the bot library. Playing your own songs, playlists, the equalizer, your saved words and your library’s offline games always work.">فقط چیزهایی که باید از بیرون بیایند: متن ترانه و ترجمه و معنی‌ها، عکس هنرمندها، چارت‌ها و انتشارهای تازه، ساخت پلی‌لیست هوشمند و کتابخانه‌ی بات. پخش آهنگ‌های خودت، پلی‌لیست‌ها، اکولایزر، کلمات ذخیره‌شده و بازی‌های آفلاینِ کتابخانه‌ات همیشه کار می‌کنند.</div>
+            </details>
+            <details>
+              <summary><span data-fa="برای یک آهنگ متن ترانه پیدا نشد؛ چه کار کنم؟" data-en="No lyrics were found for a song — what can I do?">برای یک آهنگ متن ترانه پیدا نشد؛ چه کار کنم؟</span><span class="pm">+</span></summary>
+              <div class="a" data-fa="اول مطمئن شو اینترنت وصل است؛ متن‌ها از چند منبع گرفته می‌شوند ولی آوردنشان اینترنت می‌خواهد. اگر عنوان یا هنرمند آهنگ اشتباه ثبت شده باشد، پیداکردن متن سخت می‌شود — از منوی آهنگ (نگه‌داشتن انگشت) مشخصاتش را اصلاح کن و دوباره امتحان کن (بخش ۱۸)." data-en="First make sure you are online — lyrics come from several sources, but fetching them needs internet. If the song’s title or artist is wrong in its tags, matching gets hard: fix its metadata from the long-press menu and try again (section 18).">اول مطمئن شو اینترنت وصل است؛ متن‌ها از چند منبع گرفته می‌شوند ولی آوردنشان اینترنت می‌خواهد. اگر عنوان یا هنرمند آهنگ اشتباه ثبت شده باشد، پیداکردن متن سخت می‌شود — از منوی آهنگ (نگه‌داشتن انگشت) مشخصاتش را اصلاح کن و دوباره امتحان کن (بخش ۱۸).</div>
+            </details>
+            <details>
+              <summary><span data-fa="متن ترانه اشتباه است یا با آهنگ هم‌زمان نیست" data-en="The lyrics are wrong, or out of sync">متن ترانه اشتباه است یا با آهنگ هم‌زمان نیست</span><span class="pm">+</span></summary>
+              <div class="a" data-fa="اگر متن مال آهنگ دیگری است، دکمه‌ی «این متن اشتباه است» را بزن؛ اپ آن را برای این آهنگ کنار می‌گذارد و متن دیگری می‌آورد. اگر متن درست است ولی چند ثانیه جلو یا عقب است، از آفست زمان‌بندی همان آهنگ استفاده کن و جلو/عقبش کن؛ تنظیمت برای آن آهنگ ذخیره می‌شود (بخش ۷)." data-en="If the text belongs to a different song, tap “This text is wrong” — the app sets it aside for this song and fetches another. If the text is right but runs a few seconds early or late, use that song’s timing offset to nudge it; your setting is saved per song (section 7).">اگر متن مال آهنگ دیگری است، دکمه‌ی «این متن اشتباه است» را بزن؛ اپ آن را برای این آهنگ کنار می‌گذارد و متن دیگری می‌آورد. اگر متن درست است ولی چند ثانیه جلو یا عقب است، از آفست زمان‌بندی همان آهنگ استفاده کن و جلو/عقبش کن؛ تنظیمت برای آن آهنگ ذخیره می‌شود (بخش ۷).</div>
+            </details>
+            <details>
+              <summary><span data-fa="عنوان یک آهنگ با حروف عجیب و به‌هم‌ریخته نشان داده می‌شود" data-en="A song’s title shows garbled characters">عنوان یک آهنگ با حروف عجیب و به‌هم‌ریخته نشان داده می‌شود</span><span class="pm">+</span></summary>
+              <div class="a" data-fa="این خرابی از انکودینگ تگ خود فایل است. اپ خیلی از این عنوان‌ها را خودکار تعمیر می‌کند؛ اگر عنوانی درست نشد، از منوی آهنگ (نگه‌داشتن انگشت ← ویرایش مشخصات) عنوان و هنرمند درست را بنویس و ذخیره کن (بخش ۱۸)." data-en="That damage comes from the file’s own tag encoding. The app repairs many of these titles automatically; for any that remain, open the song’s menu (long-press → edit metadata), type the correct title and artist, and save (section 18).">این خرابی از انکودینگ تگ خود فایل است. اپ خیلی از این عنوان‌ها را خودکار تعمیر می‌کند؛ اگر عنوانی درست نشد، از منوی آهنگ (نگه‌داشتن انگشت ← ویرایش مشخصات) عنوان و هنرمند درست را بنویس و ذخیره کن (بخش ۱۸).</div>
+            </details>
+            <details>
+              <summary><span data-fa="پلی‌لیست‌ها و کلماتم کجا ذخیره می‌شوند؟" data-en="Where are my playlists and words stored?">پلی‌لیست‌ها و کلماتم کجا ذخیره می‌شوند؟</span><span class="pm">+</span></summary>
+              <div class="a" data-fa="همه روی خود گوشی و داخل داده‌های اپ: پلی‌لیست‌ها، علاقه‌مندی‌ها، کلمات من و پیشرفتشان، آمار شنیدن و تنظیماتت هیچ‌کدام به سرور فرستاده نمی‌شوند. پاک کردن اپ یا داده‌هایش این‌ها را هم پاک می‌کند." data-en="Everything lives on your phone, inside the app’s own data: playlists, favourites, My Words and their progress, listening stats and your settings are never sent to a server. Uninstalling the app or clearing its data removes them, too.">همه روی خود گوشی و داخل داده‌های اپ: پلی‌لیست‌ها، علاقه‌مندی‌ها، کلمات من و پیشرفتشان، آمار شنیدن و تنظیماتت هیچ‌کدام به سرور فرستاده نمی‌شوند. پاک کردن اپ یا داده‌هایش این‌ها را هم پاک می‌کند.</div>
+            </details>
+            <details>
+              <summary><span data-fa="اپ روی گوشی من نصب نمی‌شود" data-en="The app will not install on my phone">اپ روی گوشی من نصب نمی‌شود</span><span class="pm">+</span></summary>
+              <div class="a" data-fa="بررسی کن اندروید گوشی‌ات ۸.۰ یا بالاتر باشد و اجازه‌ی «نصب از این منبع» را برای مرورگری که فایل را با آن دانلود کردی فعال کرده باشی. اگر نسخه‌ی قدیمی‌تری از LE MUSIC داری، نسخه‌ی تازه مستقیم روی همان نصب می‌شود و داده‌هایت می‌ماند." data-en="Check that your phone runs Android 8.0 or newer, and that “install from this source” is allowed for the browser you downloaded the file with. If you already have an older LE MUSIC, the new version installs right over it and your data stays.">بررسی کن اندروید گوشی‌ات ۸.۰ یا بالاتر باشد و اجازه‌ی «نصب از این منبع» را برای مرورگری که فایل را با آن دانلود کردی فعال کرده باشی. اگر نسخه‌ی قدیمی‌تری از LE MUSIC داری، نسخه‌ی تازه مستقیم روی همان نصب می‌شود و داده‌هایت می‌ماند.</div>
+            </details>
+          </div>
+
+          <div class="panel final rv">
+            <div class="le-big">LE</div>
+            <h2 data-fa="حالا همه‌اش را بلدی" data-en="Now you know it all">حالا همه‌اش را بلدی</h2>
+            <p data-fa="نسخه‌ی ۱.۱۵.۰ — رایگان، سبک، بدون حساب. دانلود کن و از اولین آهنگ شروع کن." data-en="Version 1.15.0 — free, light, no account. Download it and start with the first song.">نسخه‌ی ۱.۱۵.۰ — رایگان، سبک، بدون حساب. دانلود کن و از اولین آهنگ شروع کن.</p>
+            <div class="cta-row">
+              <a class="btn btn-main" href="https://github.com/eclipseumbrella2002-debug/lemusic/releases/download/v1.15.0/LEMUSIC-1.15.0.apk">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m6.5 10.5 5.5 5.5 5.5-5.5"/><path d="M4 20h16"/></svg>
+                <span data-fa="دانلود LE MUSIC" data-en="Download LE MUSIC">دانلود LE MUSIC</span>
+              </a>
+              <a class="btn btn-ghost" href="index.html" data-fa="صفحه‌ی اصلی" data-en="Home page">صفحه‌ی اصلی</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <footer>
+    <div class="foot-in">
+      <div>
+        <span style="font-family:var(--font-en);font-weight:700;color:var(--yellow)">LE</span>
+        <span data-fa=" MUSIC — نسخه‌ی ۱.۱۵.۰ · اندروید ۸.۰ به بالا · حدود ۴.۹ مگابایت" data-en=" MUSIC — Version 1.15.0 · Android 8.0+ · About 4.9 MB"> MUSIC — نسخه‌ی ۱.۱۵.۰ · اندروید ۸.۰ به بالا · حدود ۴.۹ مگابایت</span>
+      </div>
+      <nav class="foot-links">
+        <a href="index.html" data-fa="خانه" data-en="Home">خانه</a>
+        <a href="docs.html" data-fa="مستندات" data-en="Docs">مستندات</a>
+        <a href="https://github.com/eclipseumbrella2002-debug/lemusic/releases/download/v1.15.0/LEMUSIC-1.15.0.apk" data-fa="دانلود مستقیم" data-en="Direct download">دانلود مستقیم</a>
+        <a href="https://github.com/eclipseumbrella2002-debug/lemusic/releases" data-fa="همه‌ی نسخه‌ها" data-en="All releases">همه‌ی نسخه‌ها</a>
+        <a href="https://github.com/eclipseumbrella2002-debug/lemusic" data-fa="مخزن گیت‌هاب" data-en="GitHub repo">مخزن گیت‌هاب</a>
+      </nav>
+    </div>
+  </footer>
+</main>
+
+<!-- sticky mobile download bar -->
+<div class="sticky-bar">
+  <span class="sb-le">LE</span>
+  <div class="sb-t">
+    <b data-fa="LE MUSIC — نسخه‌ی ۱.۱۵.۰" data-en="LE MUSIC — v1.15.0">LE MUSIC — نسخه‌ی ۱.۱۵.۰</b>
+    <span data-fa="رایگان · حدود ۴.۹ مگابایت" data-en="Free · About 4.9 MB">رایگان · حدود ۴.۹ مگابایت</span>
+  </div>
+  <a class="btn btn-main" href="https://github.com/eclipseumbrella2002-debug/lemusic/releases/download/v1.15.0/LEMUSIC-1.15.0.apk" data-fa="دانلود" data-en="Download">دانلود</a>
+</div>
+
+<script>
+(function(){
+  var html=document.documentElement;
+  var btnFa=document.getElementById('btn-fa');
+  var btnEn=document.getElementById('btn-en');
+
+  function setLang(lang){
+    var isFa=(lang==='fa');
+    html.lang=isFa?'fa':'en';
+    html.dir=isFa?'rtl':'ltr';
+    document.title=isFa?'LE MUSIC — مستندات و راهنمای کامل':'LE MUSIC — Documentation & Complete Guide';
+    document.querySelectorAll('[data-fa]').forEach(function(el){
+      var v=isFa?el.getAttribute('data-fa'):el.getAttribute('data-en');
+      if(v!==null){el.innerHTML=v;}
+    });
+    btnFa.classList.toggle('on',isFa);
+    btnEn.classList.toggle('on',!isFa);
+    try{localStorage.setItem('lemusic-lang',lang);}catch(e){}
+  }
+  btnFa.addEventListener('click',function(){setLang('fa');});
+  btnEn.addEventListener('click',function(){setLang('en');});
+  var saved='fa';
+  try{saved=localStorage.getItem('lemusic-lang')||'fa';}catch(e){}
+  if(saved==='en'){setLang('en');}
+
+  /* mobile contents toggle */
+  var toc=document.getElementById('toc');
+  var tocToggle=document.getElementById('tocToggle');
+  if(toc&&tocToggle){
+    tocToggle.addEventListener('click',function(){
+      var open=toc.classList.toggle('open');
+      tocToggle.classList.toggle('open',open);
+      tocToggle.setAttribute('aria-expanded',open?'true':'false');
+    });
+    toc.querySelectorAll('a').forEach(function(a){
+      a.addEventListener('click',function(){
+        if(window.innerWidth<=960){
+          toc.classList.remove('open');
+          tocToggle.classList.remove('open');
+          tocToggle.setAttribute('aria-expanded','false');
+        }
+      });
+    });
+  }
+
+  /* TOC active section highlighting */
+  var tocLinks={};
+  document.querySelectorAll('.toc a').forEach(function(a){
+    tocLinks[a.getAttribute('href').slice(1)]=a;
+  });
+  if('IntersectionObserver' in window){
+    var so=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){
+          Object.keys(tocLinks).forEach(function(k){tocLinks[k].classList.remove('active');});
+          var link=tocLinks[en.target.id];
+          if(link){link.classList.add('active');}
+        }
+      });
+    },{rootMargin:'-18% 0px -70% 0px'});
+    document.querySelectorAll('.doc-sec').forEach(function(s){so.observe(s);});
+  }
+
+  /* scroll reveal */
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var items=document.querySelectorAll('.rv');
+  if(reduce||!('IntersectionObserver' in window)){
+    items.forEach(function(el){el.classList.add('in');});
+  }else{
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}
+      });
+    },{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+    items.forEach(function(el){io.observe(el);});
+  }
+})();
+</script>
+</body>
+</html>
